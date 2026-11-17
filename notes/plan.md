@@ -1,0 +1,173 @@
+# pulsating_am：計畫與場景卡（2026-11-17 初稿，待使用者確認）
+
+（本文的相對路徑都以 `C:\mypython\manim\projects\pulsating_am\` 為基準。）
+
+來源：Zhang & Fodor, *Pulsating Active Matter*, PRL **131**, 238302 (2023)（`ref\PhysRevLett.131.238302.pdf`；式子看 `ref\md\00_EQUATIONS.md`）。
+補充材料不在本機，**論文沒給模擬參數**：本系列的參數一律自訂，字幕與導讀寫明「本系列自訂」。
+使用者：「依照慣例做這 paper 的 manim 資料夾」（2026-11-17）。
+
+流程（照 `C:\mypython\manim\新計畫起步指南_NEW_PROJECT_GUIDE.md` 第 4 節）：本檔 §1–§6 是大綱與四項檢討 → 使用者確認 →
+**階段 0 可行性試算**（定參數、量時間）→ 數學模組 → 把模擬算出的數字填進 §7 場景卡（標「階段 0 後填」的地方）→ 代理人做場景。
+
+## 0. 要使用者決定的事（附建議）
+
+| # | 問題 | 建議 |
+|---|---|---|
+| 1 | 脈動振幅 $\lambda$：論文 Fig. 3(a) 的 $\varphi$ 在 0.9–1.1 間擺（若縱軸是 $\varphi/\langle\varphi\rangle$，這對應 $\lambda\approx0.05$，大小只變 ±5%，肉眼幾乎看不出）。 | 整片模擬用 $\lambda=0.05$（忠於論文，用**顏色**看相位）；P01–P04 的少數粒子示意用 $\lambda=0.2$，畫面標「放大示意」。 |
+| 2 | P05 自己的相圖：要不要掃 $(\rho_0,\varepsilon)$ 網格？ | 掃約 40 點、每點 $N\approx1000$，背景跑（估 1–3 小時，階段 0 實測後再報）。不掃的話只放 4–5 個代表點。 |
+| 3 | 費曼式導讀（xelatex）要不要做？ | 要的話照 kac 的格式，約 20–25 頁，影片完成後另做。 |
+
+## 1. 大綱（8 幕，每幕約 2 分鐘）
+
+| 幕 | 主題 | 論文 | 計算來源 |
+|---|---|---|---|
+| P01 | 會呼吸的粒子：組織裡的細胞不太走動，卻會一起脹縮 | Intro、式 (2)(4) | 解析 |
+| P02 | 兩條規則：推開（排斥）與對齊（同步） | 式 (1)(3)、$U(a)$、$\mathcal T$ | 2–7 顆粒子的小模擬 |
+| P03 | 擠不下：堆積分率 $\varphi$ 與流 $\nu$ 相差四分之一拍 | 式 (4)(6)、Fig. 3(a)(b) | 整片模擬 |
+| P04 | 卡住：傾斜搓衣板與 arrested 態 | p. 3「Ordered states」 | Adler 方程（解析）＋整片模擬 |
+| P05 | 序參數 $r$ 與相圖：兩塊有序區、中間是波 | 式 (5)、Fig. 2、Fig. 3(c) | 整片模擬（掃描，見 §0 #2） |
+| P06 | 形變波：平面、螺旋、圓形、缺陷紊流 | Fig. 1、p. 3「Waves and defects」 | 整片模擬（大系統） |
+| P07 | 流體力學：$A$ 場、像複 Ginzburg–Landau、被排斥打破的規範對稱 | 式 (7)、Fig. 4(a) | 解析＋常微分方程 |
+| P08 | 雜訊下的流體：缺陷紊流；沒有化學反應的反應–擴散 | Fig. 4(b)(c)、Discussion | 二維擬譜模擬 |
+
+**貫穿全系列的主角**：「七顆一朵」的花——一顆粒子加六個鄰居（六角排列）。P02 用它講兩條規則，P03 講擠不下，P04 講卡住；
+P06 在整片波裡把鏡頭拉近到同一朵花，看它的七個相位怎麼錯開。每幕開頭一個問題，結尾一句收束。
+
+## 2. 生動度檢討
+
+- **P01 容易只是在念定義。** 改成先猜：「一千顆會脹縮的粒子關在盒子裡，如果大家同時長到最大，裝得下嗎？」先讓觀眾猜，再算 $\varphi$ 揭曉（$\rho_0=1.4$ 時最大尺寸的堆積分率 0.89，超過六角最密堆積 0.907 只差一點點）。
+- **P02 的式 (1)(3) 很長。** 拆積木：先只有 $\omega$（大家各自轉）→ 加同步（兩顆對齊的小動畫）→ 加排斥（兩顆碰在一起，脹得慢、縮得快）→ 加噪音。每加一項，式子就亮起那一項，下方的兩顆粒子同步示範。
+- **P03 的「正交振盪」很抽象。** 用跑步機的比喻：大家一起長大時擠住了、相位轉得慢（$\nu<1$）；一起縮小時被放開、轉得快（$\nu>1$）。所以 $\nu$ 最低的時刻在 $\varphi$ 最高之前四分之一拍。並排兩條曲線＋一個「此刻」游標。
+- **P04 用搓衣板。** 一顆珠子在傾斜的搓衣板上（$U_\text{eff}-\omega\theta$）：傾斜夠大就一路滾（cycling），不夠就卡在凹槽（arrested），雜訊偶爾把它踢過去。這是全系列最直觀的一幕，放在相圖之前。
+- **P05 只放相圖會很乾。** 用「走一條路」：固定 $\varepsilon=10$，$\rho_0$ 從 0.8 走到 1.9，旁邊的小視窗即時顯示那一點的粒子畫面（同步 → 波 → 卡住），走完再顯示整張相圖。
+- **P06 是視覺高潮。** 四種波各給 15–20 秒的全螢幕；再拉近一個螺旋缺陷，畫一圈箭頭數相位繞一圈是 $2\pi$（拓撲荷 ±1）。
+- **P07 的式 (7) 很嚇人。** 先只看均勻解：把 $A=Re^{\mathrm i\psi}$ 代進去，$R$ 和 $\psi$ 分開，$\psi$ 又回到 P04 的搓衣板（同一條方程！）。這是「微觀直覺在流體裡重現」的收穫時刻。
+- **P08** 用並排對照：左邊流體模擬（$|A|$、$\psi$），右邊 P06 的粒子缺陷紊流；結尾回到心臟纖維性顫動的動機。
+
+## 3. 例子檢討
+
+- **一顆粒子（P01）**：$\sigma(\theta)=\sigma_0\frac{1+\lambda\sin\theta}{1+\lambda}$；$\lambda=0.2$（示意）時最小半徑是最大的 $0.8/1.2=0.667$ 倍、面積 0.444 倍。$\lambda=0.05$（整片模擬）時 $\varphi/\langle\varphi\rangle$ 在 0.901–1.101 之間（對照 Fig. 3(a) 的縱軸）。
+- **兩顆同步（P02）**：只看同步項時相位差滿足 $\dot{\Delta}=-2\varepsilon\sin\Delta$，解 $\Delta(t)=2\arctan\big[\tan(\Delta_0/2)\,e^{-2\varepsilon t}\big]$；$\varepsilon=1$、$\Delta_0=120^\circ$：$t=0.5$ 時 65.0°，$t=1$ 時 26.4°。
+- **排斥對相位的回饋（P02）**：$\partial_{\theta_i}U=U'(a)\,\partial_{\theta_i}a=-U'(a)\,\frac{a\,\sigma'(\theta_i)}{\sigma_i+\sigma_j}$；接觸時 $U'<0$，所以脹大中（$\sigma'>0$）$\partial_\theta U>0$、相位變慢；縮小中相位變快。（模組用有限差分核對符號。）
+- **搓衣板（P04）**：近似成 $\dot\theta=\omega-K\cos\theta$（$K\propto\mu_\theta\,\partial_\varphi U\,\lambda$）。$K<\omega$ 時週期 $T=2\pi/\sqrt{\omega^2-K^2}$：$\omega=1$、$K=0.6,0.9,0.99$ 時 $T=7.854,14.415,44.54$（自由轉是 6.283）；$K\ge\omega$ 時卡在 $\cos\theta^*=\omega/K$、$\sin\theta^*<0$——**正想長大卻被擠住**。
+- **流體均勻解（P07，本系列推導，已用常微分方程數值核對）**：把 $A=Re^{\mathrm i\psi}$ 代進式 (7)（無噪音、無梯度），$c$ 項是純虛數，只影響 $\psi$：
+  - $\dot R=R(\alpha-g_rR^2)$，$\alpha=\frac{\bar\varepsilon\rho_0}{2}-D_\theta$，$g_r=\frac{\bar\varepsilon^2\,2D_\theta}{4(4D_\theta^2+\omega^2)}$ → $R^2=\alpha/g_r$；有序條件 $\bar\varepsilon\rho_0>2D_\theta$（論文有寫）。
+  - $c=0$ 時 $\dot\psi=\Omega=\omega\big(\tfrac32-\tfrac{\bar\varepsilon\rho_0}{4D_\theta}\big)$：$\bar\varepsilon\rho_0=6D_\theta$ 時轉向反過來，CW → CCW（論文只說 CCW「在深有序區」，沒寫出這條線）。
+  - $c\ne0$：$\dot\psi=\Omega-cF(\psi)$，$F(\psi)=R\cos\psi+\kappa R^2(2D_\theta\sin2\psi+\omega\cos2\psi)$，$\kappa=\frac{\bar\varepsilon\lambda}{4(4D_\theta^2+\omega^2)}$——又是一塊搓衣板；$\Omega/c$ 落在 $F$ 的值域內就 arrested。
+  - 核對例（$D_\theta=1$、$\omega=2$、$\rho_0=1$、$c=0$）：$\bar\varepsilon=4$：$R^2=1$、$\Omega=1$；$\bar\varepsilon=8$：$R^2=0.75$、$\Omega=-1$（CCW）；$\bar\varepsilon=5$、$c=3$：$\psi$ 停住。
+- **為什麼均勻態「總是線性穩定」（P08 的一句話）**：式 (7) 的擴散係數 $D$ 是實數，複 Ginzburg–Landau 裡造成 Benjamin–Feir 失穩的條件 $1+\alpha\beta<0$ 在 $\alpha=0$ 時不可能成立（這是 $c=0$ 的論證；$c\ne0$ 時沒有規範對稱，要另外驗）；所以這裡的圖樣靠雜訊和非線性，不是線性失穩。（模組用數值線性化核對；cycling 態用 Floquet。）
+
+## 4. 程式大綱
+
+| 檔案 | 內容 |
+|---|---|
+| `codes\utils\pam.py` | 參數 `Params`（dataclass，全部自訂值集中在這裡）；$\sigma(\theta)$、$U$、$U'$、$\partial_\theta U$；小系統（2–7 顆）的確定性積分；**整片模擬**：numba、週期邊界、cell list、Euler–Maruyama，固定種子；觀測量 $\varphi$、$r$、$\nu$、粗粒化 $A$ 場、缺陷偵測（格點上相位繞圈數）；Adler 方程週期；流體均勻解（$R^2$、$\Omega$、arrest 判別）與相圖；式 (7) 二維擬譜解（半隱式＋噪音）；`screen_numbers()`；`check()`。 |
+| `codes\sims\run_sims.py` | 預先跑所有整片模擬（背景執行），結果存 `codes\data\*.npz`（不進 git，可重跑；固定種子）。 |
+| `codes\utils\pam_draw.py` | 調色盤（§5）、循環的相位色環、相位色輪圖例；粒子畫面用 numpy 畫成透明 PNG 再用 combkit `ds_draw.FrameFlip` 換幀（不用 DotCloud：wgpu 有 bind group 錯誤）；少數粒子用 `Circle`；搓衣板、$\varphi$–$\nu$ 雙曲線、相圖格點。 |
+| `codes\sage_check\pam_sage.py` | Sage 對照：均勻解 $R^2$、$\Omega$ 的符號推導（`solve`、`simplify`）；兩顆同步的解（`desolve`）；Adler 週期的積分（`integral`）；$\partial_\theta U$ 的符號微分。數值存 `pam_sage.json`。 |
+
+**核對（`check()`）**：粒子力用 cell list 和暴力 $O(N^2)$ 兩種算法比；時間步長減半看觀測量是否穩定；擬譜解對照均勻解析解與線性衰減率；
+整片模擬、擬譜解 **Sage 沒有對應函數**，在 `codes\README.md` 註明，改用第二種算法核對。
+
+**初始條件**：螺旋、平面、圓形波若不會自己長出來，就刻意設初值（例如 $\theta=\arg(\mathbf r-\mathbf r_0)$ 種一個渦），字幕明說「初值刻意設成…」。
+
+## 5. 調色盤「脈動」（`codes\utils\pam_draw.py`；背景 #12151C）
+
+- 相位 $\theta$：自訂的循環色環（6 個錨點、亮度大致相同），和論文的色環不同。
+- 琥珀 `DRIVE` 驅動 $\omega$；珊瑚 `REPEL` 排斥；青綠 `SYNC` 同步；石板灰 `NOISE` 噪音與座標軸；象牙 `HYDRO` 流體場 $A$；草綠 `GOOD` 核對相等。
+- 相圖四區：霧藍 D（無序）、橙 CW、薄荷 CCW、玫瑰 A（arrested）；粒子相圖的「波」區用淡紫。
+
+## 6. 省 token 檢討
+
+- 代理人只讀 §7、§8、§9；不讀論文。所有數字由 `utils.pam` 算，代理人不自己算。
+- 整片模擬只跑一次（`run_sims.py`，背景），PNG 幀快取在 `codes\data\frames\`；場景只讀快取。
+- 先做最便宜的 P01、P02、P04、P07（解析或小模擬）定下畫風，再做依賴大模擬的 P03、P05、P06、P08。
+- render_check 一次只跑一支；每幕最多 3 次。兩個代理人：A 做 P01–P04，B 做 P05–P08。
+
+## 7. 場景卡（初稿；標「階段 0 後填」的數字等模擬跑完再填）
+
+數字一律取自 `utils.pam`（下稱 `P`）：`N = P.screen_numbers()`；畫面上的每個數字在 `check_math()` 裡 assert。
+
+### P01 會呼吸的粒子（`P01BreathingParticles`）
+1. 問題字幕：「細胞幾乎不移動，組織卻能傳出收縮波——只靠『變大變小』就夠嗎？」標題「會呼吸的粒子」。
+2. 一顆粒子：半徑隨 $\theta$ 脹縮，顏色走相位色環；旁邊的色輪上有一根指針以 $\omega$ 旋轉。寫出式 (2)；$\lambda=0.2$（放大示意）時最小半徑是最大的 0.667 倍、面積 0.444 倍。
+3. 先猜再揭曉：$\rho_0=1.4$ 的一盒粒子（暫定 $\sigma_0=0.45$），大家同時長到最大時 $\varphi=\rho_0\pi\sigma_0^2=0.891$，六角最密堆積是 0.907——差一點就塞不下（階段 0 定案 $\sigma_0$ 後更新）。式 (4)。
+4. 論文的實際振幅小得多：$\lambda=0.05$ 時 $\varphi/\langle\varphi\rangle$ 只在 0.901–1.101 間；所以之後的整片畫面「看顏色，不看大小」。
+5. 收束：「每顆粒子是一個小時鐘，指針決定它的大小。」
+
+### P02 兩條規則：推開與對齊（`P02TwoRules`）
+1. 問題：「兩個會脹縮的鄰居碰在一起，會發生什麼？」
+2. 式 (3) 拆積木：先只有 $\omega$；加同步 $\varepsilon\sin(\theta_i-\theta_j)$：兩顆從相差 120° 開始對齊，$\varepsilon=1$ 時 $t=0.5$ 剩 65.0°、$t=1$ 剩 26.4°（色輪上兩根指針靠攏）。
+3. 式 (1)：$a_{ij}=|\mathbf r_i-\mathbf r_j|/(\sigma_i+\sigma_j)$，$U(a)=U_0(a^{-12}-2a^{-6})$（$a<1$）的圖；$a<1$ 才有作用，同步的範圍也是 $a<1$。
+4. 排斥回饋 $\mu_\theta\partial_{\theta_i}U$：兩顆緊貼，脹大中相位變慢、縮小中變快（$\dot\theta$ 的小曲線與 $\omega$ 的水平線對照；數值階段 0 後填）。
+5. 七顆一朵：七顆一起示範兩條規則同時作用；加上噪音 $\sqrt{2D_\theta}\eta$。收束：「同步要大家一致，排斥不讓大家同時變大——這就是拔河。」
+
+### P03 擠不下（`P03Quadrature`）
+1. 問題：「如果大家同步，整盒粒子會一起脹一起縮——擠得住嗎？」
+2. 整片同步態（$\varepsilon=10$、$\rho_0=1.4$，對應 Fig. 3 的取樣點）：上面粒子畫面，下面 $\varphi(t)$（`HYDRO`）與 $\nu(t)$（`DRIVE`）兩條曲線，游標同步移動。
+3. 跑步機的比喻：$\varphi$ 高時 $\nu<1$、$\varphi$ 低時 $\nu>1$；量出的相位差（階段 0 後填，預期約 $\pi/2$）。式 (6)。
+4. 同一點的波態：振幅變小（兩態的 $\varphi$、$\nu$ 振幅並排，階段 0 後填）——相位錯開讓大家不必同時變大。
+5. 收束：「波是一種集體的讓步：鄰居錯開一點，大家就都能繼續轉。」
+
+### P04 卡住（`P04Washboard`）
+1. 問題：「再擠一點，粒子會不會乾脆不轉了？」
+2. 搓衣板：$\dot\theta=\omega-K\cos\theta$；珠子在傾斜的波浪曲線上。$K=0.6,0.9,0.99$ 時週期 7.854、14.415、44.54（自由轉 6.283）——快卡住時越轉越慢。
+3. $K\ge\omega$：卡在 $\cos\theta^*=\omega/K$、$\sin\theta^*<0$，正想長大卻被擠住；論文的 $U_\text{eff}=(\partial_\varphi U)\varphi$、傾斜 $-\omega\sum_i\theta_i$。
+4. 加噪音：珠子偶爾被踢過一個凹槽（短暫的 cycling）；整片畫面上一些粒子在轉、一些卡住（$\rho_0=1.8$ 附近，階段 0 後填）。
+5. 收束：「卡住和轉動的邊界，幾乎只看密度，不太看同步。」（論文：$\varepsilon_{b,3}$ 幾乎不依賴 $\varepsilon$）
+
+### P05 序參數與相圖（`P05PhaseDiagram`）
+1. 問題：「怎麼用一個數字分辨『大家同步』和『到處是波』？」
+2. 式 (5)：$r=\frac1N|\sum e^{\mathrm i\theta_j}|$；色輪上的箭頭相加：全同步 $r=1$，均勻散開 $r\approx0$，一條波 $r$ 也接近 0——但局部是有序的。
+3. 走一條路：$\varepsilon=10$，$\rho_0$ 從 0.8 到 1.9，小視窗顯示粒子畫面，數字顯示 $\langle r\rangle$、$\langle\nu\rangle$（階段 0 後填）。
+4. 本系列自己的相圖（掃描點，§0 #2），標出三條邊界的位置；對照論文 Fig. 2(a)：cycling 有序 $\rho_0\lesssim1.5$、arrested $\rho_0\gtrsim1.8$、中間大 $\varepsilon$ 是波。
+5. $P(r)$：$\rho_0=1.3$ 雙峰（不連續、有遲滯）、$\rho_0=0.8$ 單峰（連續）（階段 0 能做到才放）。收束：「兩塊有序區，被波隔開。」
+
+### P06 形變波（`P06Waves`）
+1. 問題：「沒有化學反應，波從哪裡來？」
+2. 四種波各 15–20 秒全螢幕：平面、螺旋、圓形、缺陷紊流（參數與初值階段 0 後填；刻意設的初值要寫在字幕）。波的傳播方向和驅動 $\omega$ 一致。
+3. 拉近螺旋中心：沿一圈數相位，繞一圈多了 $2\pi$（拓撲荷 +1）；紊流裡缺陷成對出生、成對湮滅（缺陷數隨時間的曲線，階段 0 後填）。
+4. 拉近七顆一朵：七個相位在色輪上錯開，不再擠成一根指針。
+5. 收束：「波是同步與排斥拔河的和局。」
+
+### P07 流體力學（`P07Hydrodynamics`）
+1. 問題：「上萬顆粒子，能不能只用一個場來描述？」
+2. 粗粒化 $A(\mathbf r,t)=\sum_je^{\mathrm i\theta_j}\delta(\mathbf r-\mathbf r_j)$：局部的色輪箭頭相加成一根箭頭；式 (7) 逐項上色（線性增長、驅動 $\mathrm i\omega$、擴散、飽和、$c$ 項、噪音）。
+3. 規範對稱：把所有相位一起轉 $\Phi$，同步不變，但重疊會變——$c$ 項打破 $A\to Ae^{\mathrm i\Phi}$。
+4. 均勻解：$R^2=\alpha/g_r$、$\dot\psi=\Omega-cF(\psi)$——又是搓衣板（和 P04 並排）。三條線：$\bar\varepsilon\rho_0=2D_\theta$（有序）、$\bar\varepsilon\rho_0=6D_\theta$（CW↔CCW，$c=0$）、arrest 區；核對例 $R^2=1,\Omega=1$；$R^2=0.75,\Omega=-1$。
+5. 自己畫的流體相圖（D、CW、CCW、A 四區，$c=c_0\rho_0^n$，參數本系列自訂，階段 0 後填）；對照 Fig. 4(a)。收束：「微觀的搓衣板，在流體裡又出現一次。」
+
+### P08 雜訊下的流體（`P08NoisyHydro`）
+1. 問題：「均勻態明明線性穩定，圖樣怎麼還會出現？」
+2. 一句解釋：擴散係數是實數，沒有 Benjamin–Feir 失穩；圖樣靠雜訊加非線性。
+3. 二維擬譜模擬（CW 和 A 之間的一點，階段 0 後填）：左 $|A|$、右 $\psi$，缺陷不停生滅；論文說流體版只有會動的缺陷，沒有不動的螺旋——密度起伏（流體裡忽略了）可能是關鍵。
+4. 並排 P06 的粒子缺陷紊流。
+5. Discussion：把相位當成化學反應的座標、$\omega$ 是單分子反應；$\bar\varepsilon=c=0$ 時式 (7) 是線性的；心臟的螺旋波與纖維性顫動。收束：「只要會脹縮、會同步、會互相推，就能有波。」
+
+## 8. 製作規則（代理人必讀；定稿時補齊，先沿用 kac 計畫 §4）
+
+- ManimGL 1.7.2，繼承 `combkit.draw.scene_base.ChuScene`；`construct` 只呼叫模組層級函式；開頭 `self.show_header("…")`＋`check_math()`。
+- 不用 `Surface`／`Sphere`／`TrueDot`／`GlowDot`／`DotCloud`／`frame.reorient`；Tex 不用 `\!`、`\;`、`\:`。
+- 粒子畫面一律讀 `codes\data\frames\` 的快取 PNG（`FrameFlip`），場景裡不跑大模擬。
+- 自查用 combkit 的 `tools/render_check.py`，同一時間只跑一個；不要 commit。
+
+## 9. 檔名與分工
+
+| 代號 | 檔名 | 類別 | 代理人 |
+|---|---|---|---|
+| P01 | `p01_breathing.py` | `P01BreathingParticles` | A |
+| P02 | `p02_two_rules.py` | `P02TwoRules` | A |
+| P03 | `p03_quadrature.py` | `P03Quadrature` | A |
+| P04 | `p04_washboard.py` | `P04Washboard` | A |
+| P05 | `p05_phase_diagram.py` | `P05PhaseDiagram` | B |
+| P06 | `p06_waves.py` | `P06Waves` | B |
+| P07 | `p07_hydrodynamics.py` | `P07Hydrodynamics` | B |
+| P08 | `p08_noisy_hydro.py` | `P08NoisyHydro` | B |
+
+## 10. 階段 0：可行性試算（確認本計畫後第一件事）
+
+1. 寫 `pam.py` 的整片模擬（numba），暴力法核對力；量每步時間（$N=1000$、4000、16000）。
+2. 定參數：$\sigma_0$、$\lambda$、$U_0$、$\mu$、$\mu_\theta$、$D$、$D_\theta$、$\omega$、時間步長；目標是在 $\varepsilon=10$ 附近、$\rho_0$ 從 0.8 到 1.9 依序看到 cycling 同步 → 波 → arrested。
+3. 試出四種波（必要時用設計過的初值）、缺陷紊流；量 $\varphi$–$\nu$ 的相位差。
+4. 流體：定 $D_\theta$、$\omega$、$\lambda$、$c_0$、$n$，畫出四區相圖；擬譜模擬跑出缺陷紊流。
+5. 回報：參數表、每支模擬的時間、四種波的截圖、P05 掃描的估計時間 → 填 §7 的「階段 0 後填」。

@@ -12,7 +12,12 @@
 | 論文 PDF `ref\PhysRevLett.131.238302.pdf`（7 頁） | 已複製 |
 | 轉檔：`ref\md\paper.md`（全文，雙欄依欄排序）、`00_INDEX.md`（段落、式 (1)–(7)、Fig. 1–4 → 行號）、`00_EQUATIONS.md`（七條式子看截圖校對過的 LaTeX＋參數＋圖的內容） | 完成 |
 | `codes\` 骨架：`custom_config.yml`（ASCII，輸出到 `codes\renders\`）、`main.py`（自動登記＋`PamDemo`）、`render_all.py`（預設 720p，不覆寫）、`scene_list.py`（空） | 完成；`import main` 正常 |
-| 計畫檔、數學模組、場景、影片、導讀 | **還沒開始** |
+| 計畫檔 `notes\plan.md` | 2026-11-17 初稿（8 幕 P01–P08、四項檢討、場景卡初稿、§0 三個待決定、§10 階段 0）；**等使用者確認** |
+| 數學模組、場景、影片、導讀 | **還沒開始** |
+
+計畫初稿的新發現（已用常微分方程數值核對，Sage 未對照）：式 (7) 的均勻解 $R^2=\alpha/g_r$，$c=0$ 時 $\dot\psi=\omega(3/2-\bar\varepsilon\rho_0/4D_\theta)$，
+所以 CW↔CCW 的線是 $\bar\varepsilon\rho_0=6D_\theta$；$c\ne0$ 時 $\psi$ 滿足搓衣板型方程，arrest 區由它決定（見 plan.md §3）。
+從 Fig. 3(a) 的 $\varphi$ 振幅推測論文 $\lambda\approx0.05$。
 
 ## 2. 接手後的下一步
 
