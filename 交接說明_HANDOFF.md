@@ -13,6 +13,7 @@
 | 轉檔：`ref\md\paper.md`（全文，雙欄依欄排序）、`00_INDEX.md`（段落、式 (1)–(7)、Fig. 1–4 → 行號）、`00_EQUATIONS.md`（七條式子看截圖校對過的 LaTeX＋參數＋圖的內容） | 完成 |
 | `codes\` 骨架：`custom_config.yml`（ASCII，輸出到 `codes\renders\`）、`main.py`（自動登記＋`PamDemo`）、`render_all.py`（預設 720p，不覆寫）、`scene_list.py`（空） | 完成；`import main` 正常 |
 | 計畫檔 `notes\plan.md` | 2026-11-17 初稿（8 幕 P01–P08、四項檢討、場景卡初稿、§0 三個待決定、§10 階段 0）；**等使用者確認** |
+| 音效（使用者 2026-11-17：要有音效、和動畫完美配合，先不 render） | `codes\utils\pam_sound.py` 完成（28 個音效、cue／beats／phase_hits／bed／cue_series，`--check` 通過、假場景測過時間對齊）；逐幕對照表在 plan.md §11；試聽 `codes\data\sfx\_preview.wav` |
 | 數學模組、場景、影片、導讀 | **還沒開始** |
 
 計畫初稿的新發現（已用常微分方程數值核對，Sage 未對照）：式 (7) 的均勻解 $R^2=\alpha/g_r$，$c=0$ 時 $\dot\psi=\omega(3/2-\bar\varepsilon\rho_0/4D_\theta)$，

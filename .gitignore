@@ -19,3 +19,5 @@ ref/png/
 *.fls
 *.fdb_latexmk
 *.xdv
+# Simulation data, frame caches and processed sound effects (regenerable; SFX are third-party)
+codes/data/

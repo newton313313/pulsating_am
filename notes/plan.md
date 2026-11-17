@@ -150,6 +150,8 @@ P06 在整片波裡把鏡頭拉近到同一朵花，看它的七個相位怎麼�
 - 不用 `Surface`／`Sphere`／`TrueDot`／`GlowDot`／`DotCloud`／`frame.reorient`；Tex 不用 `\!`、`\;`、`\:`。
 - 粒子畫面一律讀 `codes\data\frames\` 的快取 PNG（`FrameFlip`），場景裡不跑大模擬。
 - 自查用 combkit 的 `tools/render_check.py`，同一時間只跑一個；不要 commit。
+- **音效照 §11 配**：`from utils import pam_sound as PS`，在對應的 `self.play` 之前 `PS.cue(...)`；音效只用 `PS.SFX` 裡的 key，不自己找檔案。
+  事件要對準畫面上「發生的那一刻」（用 `PS.at_progress` 或模擬的時刻），不是對準 play 的開頭。
 
 ## 9. 檔名與分工
 
@@ -171,3 +173,51 @@ P06 在整片波裡把鏡頭拉近到同一朵花，看它的七個相位怎麼�
 3. 試出四種波（必要時用設計過的初值）、缺陷紊流；量 $\varphi$–$\nu$ 的相位差。
 4. 流體：定 $D_\theta$、$\omega$、$\lambda$、$c_0$、$n$，畫出四區相圖；擬譜模擬跑出缺陷紊流。
 5. 回報：參數表、每支模擬的時間、四種波的截圖、P05 掃描的估計時間 → 填 §7 的「階段 0 後填」。
+
+## 11. 音效（2026-11-17 使用者要求：有音效、和動畫完美配合）
+
+**音效庫**：taira-komori.net 的免費音效，本機 `C:\MyFortran\workspall\downweb104\files_2026-10-20\taira-komori.net\sound_os2`（1948 個檔；walkart 有聲版用的同一個庫）。
+原檔與處理過的 wav（`codes\data\sfx\`）都不進 git。
+
+**程式**：`codes\utils\pam_sound.py`（`PS`）。挑好的 28 個音效登記在 `PS.SFX`（key → 來源、擷取段、音量、用途）；自動切掉開頭的靜音（對齊才準）、統一音量
+（事件音峰值 −11／−15 dBFS，鋪底平均 −34 dBFS）。用 ManimGL 內建的 `scene.add_sound` 放在場景時間上，所以改 run_time、連續播放 `PamDemo` 都對得上。
+- `PS.cue(self, key, at=秒)`：這次 play 開始後 `at` 秒響；`PS.at_progress(run_time, rate_func, s)` 算「動畫進度到 s 的時刻」。
+- `PS.beats(self, t0, period, n)`、`PS.phase_hits(ts, θ)`：**心跳對齊脈動**——粒子每長到最大（$\theta\equiv\pi/2$）一聲撲通。
+- `PS.cue_series`：一串點陸續出現時限速（最多 16 聲、間隔 ≥ 0.15 秒、越後越輕）；`PS.bed(self, key, duration)`：鋪底剛好 duration 秒、頭尾淡入淡出。
+- 試聽：`python -X utf8 utils\pam_sound.py --preview`（在 `codes\`）→ `codes\data\sfx\_preview.wav`（81 秒）＋`_preview.txt` 對照表；自我測試 `--check`。
+- 環境變數 `PAM_SFX=0` 關掉全部音效。
+
+**核心點子：用耳朵聽序參數。** 心跳聲就是 $\theta\equiv\pi/2$ 的時刻：
+同步時全部粒子一起撲通（響而整齊）；相位錯開時撲通散成一片（P02 先聽到兩聲錯開、同步後合成一聲）；波態時整體的 $\varphi$ 幾乎不擺，心跳變輕；卡住時心跳停。
+
+**每幕共用**：標題 `title`、開場問題 `question`、式子寫完 `eq`（單項亮起 `term`）、核對相等 `correct`、鏡頭拉近 `zoom`、收束字幕 `close`。下表只列各幕特有的。
+
+| 幕・步驟 | 畫面事件 | 音效（對齊的時刻） |
+|---|---|---|
+| P01-2 | 一顆粒子脹縮、色輪指針轉 | `beats`：每次長到最大一聲 `beat`；第一圈加 `inflate`（脹大的那半圈） |
+| P01-3 | 一盒粒子同時長到最大，「塞得下嗎？」→ 揭曉 0.891 | 長到最大時 `squeeze`；數字出現 `reveal` |
+| P01-4 | $\lambda=0.05$ 的整片：大小幾乎不變 | 心跳降 6 dB（「看顏色，不看大小」） |
+| P02-2 | 兩顆相差 120° 對齊 | 兩顆各自 `phase_hits` 的 `beat`（一開始一前一後兩聲，越來越近）；相差 < 10° 時 `sync` |
+| P02-3 | $U(a)$ 的圖，$a<1$ 區塊亮起 | `term` |
+| P02-4 | 兩顆碰到、脹得慢縮得快 | 碰到（$a=1$）的瞬間 `bump`（`at_progress`）；被推開 `spring` |
+| P02-5 | 七顆一朵、加噪音 | 七顆各自的 `beat`（`phase_hits`，−6 dB）；噪音出現 `noise` |
+| P03-2 | 同步態：$\varphi$ 與 $\nu$ 兩條曲線＋游標 | $\varphi$ 每次到最大一聲 `beat`（模擬的時刻）；游標每走一拍 `tick` |
+| P03-4 | 同一點的波態：振幅變小 | `beat` 降到 −10 dB 而且散開（聽得出「不再一起擠」） |
+| P04-2 | 搓衣板上的珠子，$K=0.6,0.9,0.99$ | 珠子每滾過一個凹槽一聲 `tick`：間隔 7.854 → 14.415 → 44.54（換成畫面秒數）——聽得到越轉越慢 |
+| P04-3 | $K\ge\omega$ 卡住 | 停下的瞬間 `stuck`，之後沒有 tick |
+| P04-4 | 噪音把珠子踢過凹槽；整片裡有的轉有的卡 | 每次被踢過 `noise` |
+| P05-2 | 色輪箭頭相加成 $r$ | 每根箭頭 `dot`（`cue_series`）；合成那一根 `merge` |
+| P05-3 | 沿 $\rho_0$ 走一條路 | `bed("scan")` 整段；同步段有整齊的 `beat`、波段散、卡住段沒有心跳 |
+| P05-4 | 相圖的點陸續出現、三條邊界 | 點 `dot`（`cue_series`）；每塊區域填色 `region` |
+| P06-2 | 四種波各 15–20 秒 | `bed("wave_bed")` 鋪滿整幕；每種波出現 `wave` |
+| P06-3 | 繞螺旋中心一圈、缺陷生滅 | 繞完一圈 `wind`；缺陷成對出生／湮滅 `defect`（模擬的時刻，`cue_series`） |
+| P06-4 | 拉近七顆一朵 | `zoom`；七顆錯開的 `beat`（−8 dB） |
+| P07-2 | 粗粒化：箭頭相加 | `dot` 一串，合成 `merge` |
+| P07-3 | 所有相位一起轉 $\Phi$ | `rotate`（轉的那段）；重疊變化處 `bump` |
+| P07-4 | $\Omega$ 變號 CW → CCW；又是搓衣板 | 變號瞬間 `flip`；搓衣板並排時用 P04 的 `tick` 節奏 |
+| P07-5 | 流體相圖四區 | 每區填色 `region` |
+| P08-3 | 二維擬譜模擬，缺陷生滅 | `bed("hydro_bed")`；缺陷生滅 `defect`（限速） |
+| P08-5 | 心臟、纖維性顫動 | 先規律的 `beat`，再不規則的 `beat`（隨機間隔，固定種子），最後 `close` |
+
+**音量原則**：同一時刻最多三個事件音；鋪底只在整片模擬的段落出現；收束字幕前 1 秒內不放其他事件音，讓 `close` 單獨響。
+**音效庫的條款**：照 walkart 的做法，只混進影片，原檔不重新散布（所以不進 git、不打包進 combkit）；條款以 taira-komori.net 網站為準（本機未另存）。
