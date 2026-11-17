@@ -238,7 +238,7 @@ P06 在整片波裡把鏡頭拉近到同一朵花，看它的七個相位怎麼�
 ## 13. 配音（2026-11-17 使用者要求：每句字幕用 edge-tts 配音）
 
 - **程式**：`codes\utils\pam_voice.py`（`PV`）。edge-tts 裝在獨立的 conda 環境 `tts`（不進 base）；合成要連網，結果快取在 `codes\data\voice\`（不進 git），render 時不需要網路。
-- **聲音**：預設 `zh-TW-HsiaoChenNeural`（台灣女聲），速度 −5%；備選 `zh-TW-HsiaoYuNeural`（女）、`zh-TW-YunJheNeural`（男）。改 `PV.VOICE` 一處即可。
+- **聲音**：`zh-TW-HsiaoChenNeural`（台灣女聲；**使用者 2026-11-17 試聽後選定**），速度 −5%；備選 `zh-TW-HsiaoYuNeural`（女）、`zh-TW-YunJheNeural`（男）。改 `PV.VOICE` 一處即可。
 - **字幕就是講稿**：`PV.say(self, "中文", "$數學$", ...)` 會把數學自動轉成念法（希臘字母用英文名：theta、omega、epsilon、rho、phi…；分數「N 分之 1」；`=` 念「等於」）；
   轉不了就報錯，用 `speak="..."` 指定念法。字幕的字和念的字可以不同（字幕精簡、念的口語）。
 - **時間怎麼配**：
