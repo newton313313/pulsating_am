@@ -1,0 +1,21 @@
+# Rendered videos
+codes/renders/
+*_temp.mp4
+# ManimGL LaTeX working files
+codes/latex_cache/
+# Python
+__pycache__/
+*.pyc
+# Reference PDF, its md conversion and page images: personal study only, not for distribution
+ref/*.pdf
+ref/md/
+ref/png/
+# LaTeX build by-products (the PDFs are kept)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
