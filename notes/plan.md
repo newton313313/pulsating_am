@@ -150,6 +150,7 @@ P06 在整片波裡把鏡頭拉近到同一朵花，看它的七個相位怎麼�
 - 不用 `Surface`／`Sphere`／`TrueDot`／`GlowDot`／`DotCloud`／`frame.reorient`；Tex 不用 `\!`、`\;`、`\:`。
 - 粒子畫面一律讀 `codes\data\frames\` 的快取 PNG（`FrameFlip`），場景裡不跑大模擬。
 - 自查用 combkit 的 `tools/render_check.py`，同一時間只跑一個；不要 commit。
+- **字幕一律用 `PV.say(self, ...)`（配音，§13），不直接呼叫 `self.say`**；要讓動畫配著語音播就 `wait=False`，再 `PV.wait_voice(self)`。
 - **音效照 §11 配**：`from utils import pam_sound as PS`，在對應的 `self.play` 之前 `PS.cue(...)`；音效只用 `PS.SFX` 裡的 key，不自己找檔案。
   事件要對準畫面上「發生的那一刻」（用 `PS.at_progress` 或模擬的時刻），不是對準 play 的開頭。
 
@@ -233,3 +234,18 @@ P06 在整片波裡把鏡頭拉近到同一朵花，看它的七個相位怎麼�
   3. 音效出現時音樂自動壓低（ffmpeg `sidechaincompress`，以影片原本的音效軌為觸發），整體再 `loudnorm`；
   4. 輸出 `codes\renders\music\<場景>.mp4`（影像直接複製，原本只有音效的版本保留不覆寫）。
 - 音樂的音量比音效低：音樂平均約 −28 dBFS，音效出現時再壓 6 dB。
+
+## 13. 配音（2026-11-17 使用者要求：每句字幕用 edge-tts 配音）
+
+- **程式**：`codes\utils\pam_voice.py`（`PV`）。edge-tts 裝在獨立的 conda 環境 `tts`（不進 base）；合成要連網，結果快取在 `codes\data\voice\`（不進 git），render 時不需要網路。
+- **聲音**：預設 `zh-TW-HsiaoChenNeural`（台灣女聲），速度 −5%；備選 `zh-TW-HsiaoYuNeural`（女）、`zh-TW-YunJheNeural`（男）。改 `PV.VOICE` 一處即可。
+- **字幕就是講稿**：`PV.say(self, "中文", "$數學$", ...)` 會把數學自動轉成念法（希臘字母用英文名：theta、omega、epsilon、rho、phi…；分數「N 分之 1」；`=` 念「等於」）；
+  轉不了就報錯，用 `speak="..."` 指定念法。字幕的字和念的字可以不同（字幕精簡、念的口語）。
+- **時間怎麼配**：
+  1. 下一句字幕出現前，一定等上一句念完再留 0.35 秒（`PV.PAD`），不會兩句疊在一起；
+  2. `wait=True`（預設）：念完才往下；`wait=False`：接著的動畫在念的時候播，之後 `PV.wait_voice(self)`；
+  3. 安排動畫長度可先問 `PV.say_len(...)`（念這句要幾秒），讓重點畫面剛好落在說到那個詞的時候。
+- **長度**：試念計畫裡 19 句問題、收束與式子，平均每句 4.06 秒；每句字幕 ≤ 30 字 → 最長約 7 秒。每幕 20–25 句，光是念就約 1.5 分鐘，**每幕會從約 2 分鐘變成約 2.5–3 分鐘**。
+- **音量**：語音峰值 −3 dBFS；音效峰值 −11／−15；音樂在最下面，語音或音效出現時自動壓低（§12 的 sidechain 以整條原音軌觸發，語音也算）。
+- **試聽**：在 `codes\` 執行 `python -X utf8 utils\pam_voice.py --demo` → `codes\data\voice\_demo.wav`（三種聲音念同一句＋19 句）與 `_demo.txt`；自我測試 `--check`。
+- `PAM_VOICE=0` 關掉配音（字幕照常，不念、不等）。
