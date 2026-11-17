@@ -1,0 +1,782 @@
+% !TEX program = xelatex
+% pam_導讀.tex —— Zhang & Fodor (2023)〈Pulsating Active Matter〉費曼啟發式導讀（配合動畫 P01–P08）
+% （本檔的相對路徑以 C:\mypython\manim\projects\pulsating_am 為基準。）
+% 編譯方式（在 notes\guide\ 裡）：
+%   python make_figs.py        （先核對內文的每一個數字，再產生 figs.tex；印出「數字檢查通過」）
+%   xelatex pam_導讀.tex        （跑兩次以產生目錄與交互參照）
+% 導言區照 etudiant\topics\kac_telegraph\notes\guide\kac_導讀.tex；顏色照 notes\plan.md §5「脈動」。本檔的數字巨集都以 \PN 開頭（figs.tex）。
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont={Microsoft JhengHei Bold},ItalicFont={DFKai-SB}]{Microsoft JhengHei}
+\setCJKsansfont[BoldFont={Microsoft JhengHei Bold}]{Microsoft JhengHei}
+\setCJKmonofont{Microsoft JhengHei}
+\linespread{1.28}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array,needspace}
+\usepackage{enumitem}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\renewcommand{\figurename}{圖}
+\renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目錄}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setcounter{tocdepth}{1}
+
+% ---------- 顏色：「脈動」（plan.md §5；圖的繪圖區用動畫的深色背景） ----------
+\definecolor{pBg}{HTML}{12151C}      % 背景
+\definecolor{pDrive}{HTML}{F2B640}   % 琥珀：驅動 ω、流 ν
+\definecolor{pRepel}{HTML}{FF6B5A}   % 珊瑚：排斥
+\definecolor{pSync}{HTML}{3EC8B4}    % 青綠：同步
+\definecolor{pNoise}{HTML}{5B6573}   % 石板灰：噪音、座標軸
+\definecolor{pHydro}{HTML}{EDE6D6}   % 象牙：流體場 A、堆積分率 φ
+\definecolor{pGood}{HTML}{9BC53D}    % 草綠：核對相等、標記
+\definecolor{pWave}{HTML}{B39DDB}    % 淡紫：波
+\definecolor{sD}{HTML}{8FB8DE}       % 相圖：無序 D
+\definecolor{sCW}{HTML}{F28C38}      % 相圖：順時針 CW
+\definecolor{sCCW}{HTML}{7FD8B0}     % 相圖：逆時針 CCW
+\definecolor{sA}{HTML}{E46F9A}       % 相圖：卡住 A
+\colorlet{pDriveT}{pDrive!75!black}
+\colorlet{pRepelT}{pRepel!85!black}
+\colorlet{pSyncT}{pSync!70!black}
+\colorlet{pGoodT}{pGood!70!black}
+
+\pgfplotsset{pam/.style={axis background/.style={fill=pBg},axis line style={pNoise},tick style={pNoise},
+  every tick label/.append style={font=\scriptsize},label style={font=\small},
+  legend style={fill=pBg,draw=pNoise,text=pHydro,font=\scriptsize},legend cell align=left,
+  major grid style={pNoise!60!pBg},clip mode=individual}}
+
+% ---------- 盒子 ----------
+\newtcolorbox{keybox}[1][]{enhanced,breakable,colback=blue!4,colframe=blue!45!black,
+  boxrule=0.7pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,title={#1}}
+\newtcolorbox{thmbox}[1][]{enhanced,breakable,colback=orange!7,colframe=orange!75!black,
+  boxrule=0.8pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,title={#1}}
+\newtcolorbox{notebox}[1][]{enhanced,breakable,colback=gray!7,colframe=gray!60,
+  boxrule=0.5pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,title={#1}}
+\newtcolorbox{PamPuzzle}[1][]{enhanced,breakable,colback=pDrive!8,colframe=pDrive!70!black,
+  boxrule=0.7pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,title={謎題#1}}
+\newtcolorbox{PamTrap}[1][]{enhanced,breakable,colback=red!2,colframe=red!55!black,
+  boxrule=0.7pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,title={陷阱#1}}
+\newtcolorbox{PamEx}[1][]{enhanced,breakable,colback=pGood!6,colframe=pGood!55!black,
+  boxrule=0.6pt,arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,title={練習#1}}
+
+% ---------- 記號 ----------
+\newcommand{\PamPaper}[1]{{\small\color{gray!70!black}〔論文 #1〕}}
+\newcommand{\PamAnim}[1]{{\small\color{pSyncT}〔動畫 #1〕}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\Ans}{\par\smallskip{\small\color{pGoodT}\textbf{答}}\quad}
+\newcommand{\ebar}{\bar\varepsilon}
+\newcommand{\Self}{{\small\color{pRepelT}（本講義自訂）}}
+
+% ---------- 由 make_figs.py 產生的數字、圖與表 ----------
+\input{figs}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 會呼吸的粒子：脈動活性物質}\\[4pt]
+{\large Zhang \& Fodor (2023) 的費曼啟發式導讀}\\[8pt]
+{\small 底本：Yiwei Zhang and Étienne Fodor, \emph{Pulsating Active Matter},
+Phys.\ Rev.\ Lett.\ \textbf{131}, 238302 (2023)，DOI 10.1103/PhysRevLett.131.238302。\\
+配合 ManimGL 動畫 P01--P08（\texttt{notes\textbackslash plan.md}）。本講義只引論文的式號、圖號與頁碼，不轉載原文與原圖；
+論文的圖用我們自己的話描述。\\
+所有數字由 \texttt{notes\textbackslash guide\textbackslash make\_figs.py} 算出並逐一核對；解析結果另和 SageMath 10.9 對照（附錄~\ref{app-sage}）。}
+\end{center}
+
+\begin{keybox}[全篇地圖]
+一盒密密麻麻的圓盤，每一顆都像一顆小心臟：大小隨著自己的\textbf{相位} $\theta_i$ 週期地脹縮。它們彼此\textcolor{pRepelT}{\textbf{推開}}（重疊就排斥），
+又和碰得到的鄰居\textcolor{pSyncT}{\textbf{對齊}}相位。論文的主張：只靠這兩條規則，均勻的「大家一起脹縮」會失穩，
+長出平面波、螺旋波、圓形波和缺陷紊流——和化學反應–擴散系統的花樣很像，但這裡\textbf{沒有任何化學反應}。
+
+模型只有三條式子〔論文 p.~2，式 (1)--(3)〕：
+\[
+\dot{\mathbf r}_i=-\mu\sum_j\partial_{\mathbf r_i}U(a_{ij})+\sqrt{2D}\,\boldsymbol\xi_i,\qquad
+\sigma(\theta)=\sigma_0\frac{1+\lambda\sin\theta}{1+\lambda},
+\]
+\[
+\dot\theta_i=\omega-\sum_j\Big[\varepsilon\sin(\theta_i-\theta_j)+\mu_\theta\,\partial_{\theta_i}U(a_{ij})\Big]_{a_{ij}<1}+\sqrt{2D_\theta}\,\eta_i,
+\qquad a_{ij}=\frac{|\mathbf r_i-\mathbf r_j|}{\sigma(\theta_i)+\sigma(\theta_j)} .
+\]
+每一節照費曼的順序：\textbf{謎題 → 最小的例子（算到底）→ 為什麼 → 換個角度 → 陷阱}，最後一個小練習。
+顏色和動畫一致：\textcolor{pDriveT}{\textbf{琥珀＝驅動 $\omega$、流 $\nu$}}、\textcolor{pRepelT}{\textbf{珊瑚＝排斥}}、
+\textcolor{pSyncT}{\textbf{青綠＝同步}}、象牙＝堆積分率 $\varphi$ 與流體場 $A$。
+論文沒寫、本講義補上的推導集中在附錄~\ref{app-extra}。
+\end{keybox}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+動畫 & 主題 & 論文 & 本講義\\
+\midrule
+P01 & 會呼吸的粒子 & 式 (2)(4) & 第 \ref{sec-p01} 節\\
+P02 & 兩條規則：推開與對齊 & 式 (1)(3) & 第 \ref{sec-p02} 節\\
+P03 & 擠不下：$\varphi$ 與 $\nu$ 差四分之一拍 & 式 (4)(6)、Fig.~3(a)(b) & 第 \ref{sec-p03} 節\\
+P04 & 卡住：傾斜的搓衣板 & p.~3 & 第 \ref{sec-p04} 節\\
+P05 & 序參數 $r$ 與相圖 & 式 (5)、Fig.~2、Fig.~3(c) & 第 \ref{sec-p05} 節\\
+P06 & 形變波與缺陷 & Fig.~1 & 第 \ref{sec-p06} 節\\
+P07 & 流體力學與規範對稱 & 式 (7)、Fig.~4(a) & 第 \ref{sec-p07} 節\\
+P08 & 雜訊下的流體；沒有反應的反應–擴散 & Fig.~4(b)(c)、Discussion & 第 \ref{sec-p08} 節\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{notebox}[論文沒給的數：本講義自訂]
+論文的模擬參數在補充材料裡（本機沒有）。凡是需要具體數字的地方，本講義自己挑，並標成\Self：
+最大半徑 $\sigma_0=\PNsigmaZero$（長度單位）；示意用的脈動振幅 $\lambda=\PNlamDemo$，整片的振幅 $\lambda=\PNlamPaper$（第 \ref{sec-p01} 節由論文的圖推得）；
+流體部分 $D_\theta=\PNDth$、$\omega=\PNomegaH$、$c=\PNcZero\,\rho_0^{\PNnPow}$。這些數只是為了「把例子算到底」，不是論文的值。
+\end{notebox}
+
+\tableofcontents
+
+% =====================================================================
+\section{P01　會呼吸的粒子}\label{sec-p01}
+\PamAnim{P01 \texttt{P01BreathingParticles}}\quad\PamPaper{p.~1--2，式 (2)(4)}
+
+\begin{PamPuzzle}
+心肌、子宮、胚胎的組織裡，細胞幾乎不走動，卻能一起收縮、傳出收縮波。
+假設有一盒會「變大變小」的圓盤，每單位面積有 $\rho_0=1.4$ 顆。如果大家\textbf{同時}長到最大，裝得下嗎？先猜。
+\end{PamPuzzle}
+
+\subsection{最小的例子：一顆粒子}
+給每顆粒子一個時鐘指針 $\theta$（相位）。指針以角速度 $\omega$ 轉，半徑由指針決定：
+\[
+\sigma(\theta)=\sigma_0\,\frac{1+\lambda\sin\theta}{1+\lambda},\qquad 0\le\lambda<1 .
+\]
+$\theta=\pi/2$ 時 $\sigma=\sigma_0$ 最大；$\theta=3\pi/2$ 時最小，是最大的 $(1-\lambda)/(1+\lambda)$ 倍。
+示意用的 $\lambda=\PNlamDemo$：最小半徑是最大的 $\PNratioMin$ 倍，面積只剩 $\PNareaMin$ 倍——肉眼看得很清楚。
+
+\begin{figure}[H]
+\centering\PamFigSigma
+\caption{半徑隨相位的變化。琥珀：$\lambda=\PNlamDemo$（動畫的示意）；象牙：$\lambda=\PNlamPaper$（由論文 Fig.~3(a) 推得，見下）。}
+\end{figure}
+
+\subsection{揭曉：堆積分率}
+一盒 $N$ 顆、邊長 $L$ 的粒子，\textbf{堆積分率}（圓盤面積佔盒子的比例）是〔式 (4)〕
+\[
+\varphi=\pi\sum_{i=1}^{N}\Big[\frac{\sigma(\theta_i)}{L}\Big]^2=\rho_0\,\pi\,\avg{\sigma^2},\qquad \rho_0=N/L^2 .
+\]
+大家同時長到最大時 $\varphi=\rho_0\pi\sigma_0^2$。取 $\sigma_0=\PNsigmaZero$\Self、$\rho_0=1.4$：$\varphi=\PNphiMax$。
+圓盤最緊的排法是六角排列，$\varphi_{\rm hex}=\pi/(2\sqrt3)=\PNhexPack$。
+所以\textbf{勉強裝得下，但必須排成完美的六角格子}；密度再大到 $\rho_0=\PNrhoStar$ 就連完美排列都裝不下。
+亂排的圓盤比六角排列鬆得多，所以實際上早就擠不下了。這就是整篇論文的引擎：\textbf{排斥不允許大家同時變大}。
+
+\subsection{為什麼：$\varphi$ 會跟著時間擺}
+以前的「會變形的粒子」模型多半讓總面積固定；這裡每顆粒子自己脹縮，$\varphi$ 跟著時間變〔論文 p.~2〕。
+若大家完全同步，$\theta_i=\theta(t)$，則
+\[
+\frac{\varphi(t)}{\avg{\varphi}}=\frac{(1+\lambda\sin\theta)^2}{1+\lambda^2/2},
+\]
+分母是 $(1+\lambda\sin\theta)^2$ 對一整圈的平均。$\lambda=\PNlamPaper$ 時這個比值在 $\PNphiRelMin$ 到 $\PNphiRelMax$ 之間擺。
+
+\subsection{換個角度：從論文的圖反推 $\lambda$}
+論文 Fig.~3(a) 畫了同步態的 $\varphi(t)$，右邊縱軸大約從 0.9 到 1.1。若那條軸是 $\varphi/\avg{\varphi}$（論文沒有明說），
+上式告訴我們振幅約 $2\lambda$，於是 $\lambda\approx\PNlamPaper$——\textbf{粒子的大小只變大約百分之五}。
+這也解釋了論文 Fig.~1 為什麼用\textbf{顏色}表示相位：大小的變化小到看不出來。
+同步時取 $\lambda=\PNlamPaper$，$\varphi$ 的平均是 $\PNphiMeanSync$、最小是 $\PNphiMinSync$（$\sigma_0=\PNsigmaZero$\Self）；
+示意的 $\lambda=\PNlamDemo$ 則會讓最小值掉到 $\PNphiMinDemo$。動畫 P01 之後的整片畫面都「看顏色，不看大小」。
+
+\begin{PamTrap}
+\begin{itemize}
+\item $\sigma_0$ 是\textbf{最大}半徑，不是平均半徑；平均半徑是 $\sigma_0/(1+\lambda)$。
+\item 必須 $\lambda<1$：$\lambda=1$ 時粒子在 $\theta=3\pi/2$ 縮成一點，$a_{ij}$ 的分母可能變成 0。
+\item 本節的 $\PNphiMax$ 依賴我們自己挑的 $\sigma_0$；論文的長度單位不同時數字會變，但「勉強塞得下」這個結論正是論文挑選密度範圍的理由。
+\end{itemize}
+\end{PamTrap}
+
+\begin{PamEx}
+證明：$\theta$ 均勻分布時 $\avg{(1+\lambda\sin\theta)^2}=1+\lambda^2/2$。
+\Ans 展開成 $1+2\lambda\sin\theta+\lambda^2\sin^2\theta$；一整圈 $\avg{\sin\theta}=0$、$\avg{\sin^2\theta}=1/2$。
+\end{PamEx}
+
+% =====================================================================
+\section{P02　兩條規則：推開與對齊}\label{sec-p02}
+\PamAnim{P02 \texttt{P02TwoRules}}\quad\PamPaper{p.~2，式 (1)(3)}
+
+\begin{PamPuzzle}
+兩個會脹縮的鄰居碰在一起。一條規則要它們相位一致（一起脹、一起縮），另一條規則不准它們重疊。誰贏？
+\end{PamPuzzle}
+
+\subsection{把式 (3) 拆成積木}
+\[
+\dot\theta_i=\underbrace{\omega}_{\text{各自轉}}
+-\underbrace{\sum_j\varepsilon\sin(\theta_i-\theta_j)}_{\text{\textcolor{pSyncT}{同步}}}
+-\underbrace{\mu_\theta\sum_j\partial_{\theta_i}U(a_{ij})}_{\text{\textcolor{pRepelT}{排斥的回饋}}}
++\underbrace{\sqrt{2D_\theta}\,\eta_i}_{\text{噪音}} ,
+\]
+求和只算碰在一起的鄰居（$a_{ij}<1$）：同步的範圍和排斥的範圍一樣。
+
+\subsection{最小的例子之一：兩顆只同步}
+只留同步項：$\dot\theta_1=\omega-\varepsilon\sin(\theta_1-\theta_2)$、$\dot\theta_2=\omega-\varepsilon\sin(\theta_2-\theta_1)$。
+相減，相位差 $\Delta=\theta_1-\theta_2$ 滿足
+\[
+\dot\Delta=-2\varepsilon\sin\Delta .
+\]
+這條方程可以解：$\dfrac{d}{dt}\ln\tan\dfrac{\Delta}{2}=\dfrac{\dot\Delta}{\sin\Delta}=-2\varepsilon$，所以
+\[
+\Delta(t)=2\arctan\!\Big[\tan\frac{\Delta_0}{2}\,e^{-2\varepsilon t}\Big].
+\]
+$\varepsilon=\PNepsPair$、$\Delta_0=\PNdeltaZero^\circ$：$t=0.5$ 時剩 $\PNdegHalf^\circ$，$t=1$ 時剩 $\PNdegOne^\circ$，$t=\PNtTen$ 時降到 $10^\circ$。
+共同的 $\omega$ 在相減時消掉了：\textbf{同步只管相位差，不管大家此刻轉到哪裡}。這一點到第 \ref{sec-p04}、\ref{sec-p07} 節會變得很重要。
+
+\begin{figure}[H]
+\centering\PamFigKur\hfill
+\PamFigU
+\caption{左：兩顆粒子的相位差（$\varepsilon=\PNepsPair$，從 $\PNdeltaZero^\circ$ 開始）。右：排斥位能 $U(a)=U_0(a^{-12}-2a^{-6})$（$a<1$），$a\ge1$ 時為 0。}
+\end{figure}
+
+\subsection{最小的例子之二：兩顆只排斥}
+排斥位能〔論文 p.~2〕$U(a)=U_0(a^{-12}-2a^{-6})$ 只在 $a<1$ 時有作用，$a$ 是「中心距離除以兩個半徑的和」。
+它對位置的作用很熟悉：式 (1) 讓兩顆沿連線被推開。新鮮的是它\textbf{也作用在相位上}。用連鎖律：
+\[
+\partial_{\theta_i}U(a_{ij})=U'(a)\,\frac{\partial a}{\partial\theta_i}
+=-\,U'(a)\,\frac{a\,\sigma'(\theta_i)}{\sigma_i+\sigma_j},
+\qquad U'(a)=12U_0(a^{-7}-a^{-13})<0\quad(a<1).
+\]
+所以 $\partial_{\theta_i}U$ 和 $\sigma'(\theta_i)\propto\cos\theta_i$ 同號：
+\textbf{正在變大}（$\cos\theta_i>0$）時 $\partial_\theta U>0$，式 (3) 的 $-\mu_\theta\partial_\theta U$ 讓相位\textbf{變慢}；
+\textbf{正在變小}時相反，相位\textbf{變快}。
+
+算一個數：$\sigma_0=\PNsigmaZero$、$\lambda=\PNlamDemo$\Self，兩顆都在 $\theta=0$（脹得最快），半徑 $\PNsigAtZero$，中心距離 $\PNdPair$，
+於是 $a=\PNaPair$、$\partial_\theta U=\PNdthU\,U_0$：相位速度少了 $\PNdthU\,\mu_\theta U_0$。
+兩顆都在 $\theta=\pi$（縮得最快）時大小一樣、號相反：相位速度多了同樣的量。
+
+\subsection{為什麼：相位也在「往下坡滾」}
+$-\mu_\theta\partial_\theta U$ 是相位方向的「力」：相位沿著讓重疊能量變小的方向被推。變大會增加重疊，所以被拖住；變小會減少重疊，所以被推一把。
+一句話：\textbf{脹得慢、縮得快}。同步要大家一起脹，排斥不讓大家一起脹——這就是整篇論文的拔河。
+
+\subsection{換個角度：被動的極限}
+若 $\omega=0$、沒有同步項、而且 $D/\mu=D_\theta/\mu_\theta$，位置與相位都只是在同一個能量 $\sum U$ 上做帶溫度的下坡運動，
+系統會走向平衡（論文提到高密度時可以有玻璃行為）。主動性來自兩處：$\omega$ 是一個\textbf{永遠往前推}的力，不是任何週期位能的梯度；
+同步項只推相位、不推位置，也不能寫成同一個能量的梯度。
+
+\begin{PamTrap}
+\begin{itemize}
+\item $U$ 在 $a=1$ 處\textbf{不連續}：左邊的極限是 $U(1^-)=\PNUmin\,U_0$，右邊是 0（右上圖）。但 $U'(1)=0$，力是連續的；
+動力學只用到導數，所以沒事。只是別把 $U$ 本身當成「能量的圖」去比大小。
+\item 式 (3) 的同步項前面是減號：$-\varepsilon\sin(\theta_i-\theta_j)$ 會把領先的拉回、落後的推前，是「對齊」而不是「錯開」。
+\end{itemize}
+\end{PamTrap}
+
+\begin{PamEx}
+兩顆只同步，從 $\Delta_0=\pi$ 開始會怎樣？
+\Ans $\sin\pi=0$，$\Delta$ 永遠停在 $\pi$：這是一個不穩定的平衡（$\tan(\pi/2)$ 發散，公式也說它不動）。任何小擾動都會讓它滑向 0。
+\end{PamEx}
+
+% =====================================================================
+\section{P03　擠不下：$\varphi$ 與 $\nu$ 差四分之一拍}\label{sec-p03}
+\PamAnim{P03 \texttt{P03Quadrature}}\quad\PamPaper{p.~3--4，式 (4)(6)、Fig.~3(a)(b)}
+
+\begin{PamPuzzle}
+密度高、大家又同步：整盒粒子一起脹、一起縮。它們的時鐘是不是一直以同樣的速度 $\omega$ 在轉？如果不是，什麼時候最慢？
+\end{PamPuzzle}
+
+\subsection{量「轉得多快」：流 $\nu$}
+論文定義歸一化的平均相位速度〔式 (6)〕
+\[
+\nu=\frac{1}{N\omega}\sum_{j=1}^{N}\dot\theta_j ,
+\]
+沒有任何阻礙時 $\nu=1$。論文 Fig.~3(a) 顯示同步態的 $\nu$ 在大約 $\PNnuMin$ 和 $\PNnuMax$ 之間擺，而且和 $\varphi$ 相差四分之一個週期。
+
+\subsection{最小的例子：一個時鐘代表全部}
+完全同步時所有相位相等，只剩一個 $\theta(t)$。同步項是 0（$\sin0=0$），排斥的回饋照第 \ref{sec-p02} 節正比於 $\sigma'(\theta)\propto\cos\theta$。
+把所有常數收進一個 $K>0$（它隨密度增加），得到
+\[
+\dot\theta=\omega-K\cos\theta,\qquad \nu=\frac{\dot\theta}{\omega}=1-\frac{K}{\omega}\cos\theta .
+\]
+論文的近似 $\partial_{\theta_i}U\approx(\partial_\varphi U)(\partial_{\theta_i}\varphi)$〔p.~3〕正是這個意思：$\partial_\theta\varphi\propto\sigma\sigma'\approx\cos\theta$（$\lambda$ 小）。
+
+取 $K/\omega=\PNKoverW$\Self（讓 $\nu$ 在 $\PNnuMin$ 到 $\PNnuMax$ 之間擺，對齊 Fig.~3(a) 的幅度）。
+$\nu$ 最小在 $\theta=0$（脹得最快），$\varphi$ 最大在 $\theta=\pi/2$。
+從 $\nu$ 的最低點到 $\varphi$ 的最高點，花了一圈的 $\PNquarterFrac$——比四分之一稍多，因為時鐘在 $\theta=0$ 附近走得慢。
+一圈的平均 $\avg\nu=2\pi/(\omega T)=\sqrt{1-(K/\omega)^2}=\PNnuMean$：擠一擠，平均只慢了大約百分之二。
+
+\begin{figure}[H]
+\centering\PamFigQuad
+\caption{$\dot\theta=\omega-K\cos\theta$（$K/\omega=\PNKoverW$、$\lambda=\PNlamPaper$）的 $\nu(t)$（琥珀）與放大兩倍的 $\varphi/\avg\varphi$（象牙）。虛線：$\nu$ 的最低點與其後 $\varphi$ 的最高點。}
+\end{figure}
+
+\subsection{為什麼一定是四分之一拍}
+關鍵是：排斥對相位的拖曳正比於 $\partial_\theta\varphi$，也就是 \textbf{$\varphi$ 對相位的導數}：
+\[
+\nu-1\;\propto\;-\frac{\partial\varphi}{\partial\theta}.
+\]
+任何週期函數和它的導數都相差四分之一個週期（$\sin$ 和 $\cos$）。所以不需要任何細節：$\varphi$ 正在\textbf{上升}時 $\nu<1$，正在\textbf{下降}時 $\nu>1$。
+
+\subsection{換個角度：跑步機與波態}
+想像一列人在擁擠的走廊裡做深蹲起立：站起來（變大）時肩膀撞到彼此，動作被拖慢；蹲下（變小）時沒有阻礙，動作反而被推快。
+現在讓相鄰的人錯開動作，一個站起來時旁邊的正在蹲下：總佔用面積幾乎不變，誰都不被拖慢。
+計算：若相位在整盒裡均勻分布，$\sum_j(1+\lambda\sin\theta_j)^2=N(1+\lambda^2/2)$ 是常數，$\varphi$ 根本不擺，$\nu$ 也就不擺。
+論文 Fig.~3(b) 的波態正是如此：同一個 $(\varepsilon,\rho_0)$ 下，$\varphi$ 和 $\nu$ 的擺幅都小很多。
+所以 $\nu$ 的變異數 $\mathrm{Var}(\nu)$ 是分辨「同步」與「波」的好探針：論文 Fig.~3(c) 裡它在一條相界附近突然掉下來（第 \ref{sec-p05} 節）。
+
+\begin{PamTrap}
+「$\varphi$ 高的時候 $\nu$ 低」是\textbf{錯的}。$\varphi$ 最高的那一刻粒子已經停止變大，拖曳是 0，$\nu=1$。
+正確的說法是「\textbf{正在變大}的時候 $\nu$ 低」。四分之一拍的相差正是導數造成的。
+\end{PamTrap}
+
+\begin{PamEx}
+在 $\dot\theta=\omega-K\cos\theta$ 裡，一圈的時間是多少？
+\Ans $T=\oint d\theta/(\omega-K\cos\theta)=2\pi/\sqrt{\omega^2-K^2}$（$K<\omega$）。$K/\omega=\PNKoverW$ 時 $\omega T/2\pi=1/\PNnuMean$。
+\end{PamEx}
+
+% =====================================================================
+\section{P04　卡住：傾斜的搓衣板}\label{sec-p04}
+\PamAnim{P04 \texttt{P04Washboard}}\quad\PamPaper{p.~3「Ordered states: Cycling and arrest」}
+
+\begin{PamPuzzle}
+上一節的 $K$ 隨密度增加。如果 $K$ 比 $\omega$ 還大，時鐘會怎樣？「轉得很慢」還是「乾脆停下來」？
+\end{PamPuzzle}
+
+\subsection{最小的例子：搓衣板上的珠子}
+把 $\dot\theta=\omega-K\cos\theta$ 寫成往下坡滾：$\dot\theta=-V'(\theta)$，
+\[
+V(\theta)=K\sin\theta-\omega\theta .
+\]
+這是一塊\textbf{傾斜的搓衣板}：$-\omega\theta$ 是整體的傾斜（驅動），$K\sin\theta$ 是凹凸（排斥）。論文的說法是有效位能 $U_{\rm eff}=(\partial_\varphi U)\varphi$ 被驅動傾斜成 $U_{\rm eff}-\omega\sum_i\theta_i$〔p.~3〕。
+
+$K<\omega$：凹槽不夠深，珠子一路滾，但經過「快變平」的地方會慢下來。週期
+\[
+T=\frac{2\pi}{\sqrt{\omega^2-K^2}}.
+\]
+
+\begin{table}[H]
+\centering\small\PamTabAdler
+\caption{$\omega=1$ 時的週期（自由轉是 $2\pi=\PNTFree$）。右欄是 $K\to\omega$ 時的近似，週期像 $(\omega-K)^{-1/2}$ 一樣發散。}
+\end{table}
+
+$K\ge\omega$：凹槽出現，珠子停在 $\cos\theta^*=\omega/K$。兩個解裡穩定的是 $\sin\theta^*<0$ 那個（$\dot\theta$ 在那裡由正變負）。
+取 $K=\PNKstuck\,\omega$：$\theta^*=\PNthetaStarDeg^\circ$，$\sin\theta^*=\PNsinStar$。$\cos\theta^*>0$ 表示它\textbf{正想長大}，
+大小卻停在 $\sigma/\sigma_0=\PNsizeStar$（$\lambda=\PNlamPaper$）——比平均小一點、被擠住的大小。這就是論文的 arrested 態：大小在最密堆積附近抖動，沒有相位流。
+
+\begin{figure}[H]
+\centering\PamFigWash
+\caption{左：傾斜的搓衣板 $V(\theta)$；$K=\PNKshow\,\omega$ 時沒有凹槽，$K=\PNKstuck\,\omega$ 時有。右：週期隨 $K/\omega$ 的變化，點是上表的三個值。}
+\end{figure}
+
+\subsection{為什麼卡住的邊界幾乎不看同步}
+論文發現 arrested 的相界 $\varepsilon_{b,3}(\rho_0)$ 幾乎是一條鉛直線〔Fig.~2(a)〕。搓衣板給一個乾淨的理由：
+\textbf{在均勻的卡住態裡大家相位相同，同步項 $\varepsilon\sin(\theta_i-\theta_j)$ 恆等於 0}。$\varepsilon$ 根本不出現在決定卡不卡住的方程裡；
+決定它的是 $K$（密度、$U_0$、$\mu_\theta$）和 $\omega$。論文也預期這條線主要受 $U_0$ 與 $\mu_\theta$ 影響。
+
+\subsection{換個角度：雜訊與位障}
+$K>\omega$ 時，從一個凹槽到下一個要翻過高度
+\[
+\Delta V=2\Big[\sqrt{K^2-\omega^2}-\omega\arccos\frac{\omega}{K}\Big],
+\]
+$K=\PNKstuck\,\omega$ 時是 $\PNbarrier$（以 $\omega=1$ 為單位）。有雜訊時，珠子偶爾被踢過位障，轉一圈又卡住：短暫的「cycling」。
+密度降低時 $K$ 變小、位障變矮，卡住的和轉動的粒子並存——這正是論文說波從 arrested 背景裡長出來的起點（第 \ref{sec-p06} 節）。
+這條方程在物理裡很常見：振子被外力鎖相的 Adler 方程、約瑟夫森接面、過阻尼擺，都是同一塊搓衣板。
+
+\begin{PamTrap}
+$K$ 是把許多東西「收成一個常數」的結果：它假設 $\partial_\varphi U$ 和相位無關（論文的一階近似）。
+真實的系統裡 $\partial_\varphi U$ 在接近最密堆積時急遽變大，而且每顆粒子的鄰居不同。所以搓衣板說明「為什麼會卡住」，不給相界的精確位置。
+\end{PamTrap}
+
+\begin{PamEx}
+有雜訊 $\sqrt{2D_\theta}\,\eta$ 時，卡在凹槽裡的珠子平均多久被踢過位障一次？位障 $\Delta V$ 加倍會怎樣？
+\Ans 弱雜訊時是 Kramers 的結果：等待時間 $\propto e^{\Delta V/D_\theta}$。位障加倍，指數裡的數加倍：等待時間變成原來的平方倍（以 $e^{\Delta V/D_\theta}$ 為單位）。
+所以 $K$ 稍微變小、位障稍微變矮，轉動的粒子就會突然多很多——這是 arrested 區邊緣的波為什麼長得出來的原因之一。
+\end{PamEx}
+
+\begin{PamEx}
+$K\to\omega^-$ 時，為什麼 $T\approx2\pi/\sqrt{2\omega(\omega-K)}$？
+\Ans 時間幾乎都花在 $\theta=0$ 附近：$\omega-K\cos\theta\approx(\omega-K)+K\theta^2/2$，積分 $\int d\theta/[(\omega-K)+\omega\theta^2/2]=\pi\sqrt{2/[\omega(\omega-K)]}$。
+\end{PamEx}
+
+% =====================================================================
+\section{P05　序參數與相圖}\label{sec-p05}
+\PamAnim{P05 \texttt{P05PhaseDiagram}}\quad\PamPaper{p.~2--3，式 (5)、Fig.~2、Fig.~3(c)}
+
+\begin{PamPuzzle}
+給你一張整盒粒子的快照。怎麼用\textbf{一個數字}分辨「大家同步」和「到處都是波」？
+\end{PamPuzzle}
+
+\subsection{最小的例子：把箭頭加起來}
+每顆粒子畫一根長度 1、指向 $\theta_j$ 的箭頭，全部平均〔式 (5)〕：
+\[
+r=\frac1N\Big|\sum_{j=1}^{N}e^{\mathrm i\theta_j}\Big| .
+\]
+大家同方向，$r=1$；方向散開，箭頭互相抵消，$r$ 小。
+
+\begin{figure}[H]
+\centering\PamFigArrows
+\caption{十二根箭頭的三種情況（顏色是相位）。粗的象牙箭頭是平均。中間是固定種子的隨機相位。}
+\end{figure}
+
+注意兩件事。第一，完全雜亂的有限系統，$r$ 也不是 0：$N$ 個獨立的隨機相位，$\avg r\approx\sqrt{\pi/(4N)}$，$N=\PNNr$ 時約 $\PNrRandom$。
+第二，一條波（相位沿空間均勻錯開）的 $r$ 也是 0，但它在\textbf{局部}是有序的：相鄰粒子的相位幾乎一樣。
+論文因此把波稱為「局部有序、整體無序」的態，和小 $\varepsilon$ 時「連局部都無序」區分開來。
+
+\subsection{為什麼有門檻：帶雜訊的 Kuramoto}
+低密度時粒子很少重疊，排斥可以忽略，模型就是鄰居會變的 Kuramoto 振子〔p.~3〕。平均場的版本：
+每顆感受到強度 $K_{\rm eff}$ 的平均場、加上相位雜訊 $D_\theta$。相位的分布 $f(\theta,t)$ 的第一個 Fourier 模態以
+\[
+\frac{K_{\rm eff}}{2}-D_\theta
+\]
+的速率增長（線性化 Fokker--Planck 方程；make\_figs.py 用數值解核對過）。所以 $K_{\rm eff}>2D_\theta$ 才會同步。
+
+\begin{notebox}[推導：為什麼是 $K_{\rm eff}/2-D_\theta$]
+到旋轉座標裡（把共同的 $\omega$ 拿掉）。每顆粒子感到 $\dot\theta=K_{\rm eff}\,r\sin(\psi-\theta)+$ 雜訊，$re^{\mathrm i\psi}=\int f(\theta)e^{\mathrm i\theta}d\theta$。
+分布滿足 Fokker--Planck 方程
+\[
+\partial_tf=-\partial_\theta\big[K_{\rm eff}\,r\sin(\psi-\theta)f\big]+D_\theta\,\partial_\theta^2f .
+\]
+在均勻分布 $f_0=1/2\pi$ 旁邊放一個小擾動 $f=f_0+\epsilon\,(b\,e^{\mathrm i\theta}+\text{c.c.})$。此時 $re^{\mathrm i\psi}=2\pi\epsilon\,\bar b$，
+$r\sin(\psi-\theta)=\mathrm{Im}\big(re^{\mathrm i\psi}e^{-\mathrm i\theta}\big)$。代進去，只保留 $\epsilon$ 的一次項：漂移項貢獻 $+\tfrac{K_{\rm eff}}2b$，擴散項貢獻 $-D_\theta b$，所以
+$\dot b=(K_{\rm eff}/2-D_\theta)\,b$。雜訊想把箭頭攪散，同步想把它們排齊；誰的速率大誰贏。
+\end{notebox}
+$K_{\rm eff}$ 正比於「碰得到的鄰居數」乘 $\varepsilon$，也就是 $\propto\varepsilon\rho_0$：密度越大，需要的 $\varepsilon$ 越小——論文的 $\varepsilon_{b,1}(\rho_0)$ 正是隨 $\rho_0$ 下降。
+第 \ref{sec-p07} 節的流體方程把這個門檻寫得很精確：$\ebar\rho_0>2D_\theta$；例如 $D_\theta=\PNDth$\Self、$\rho_0=\PNrhoLowEx$ 時 $\ebar_c=\PNebarCritLow$。
+
+\subsection{論文的相圖（用我們的話描述 Fig.~2(a)）}
+橫軸密度 $\rho_0$（約 0.8 到 1.9），縱軸同步強度 $\varepsilon$。有兩塊 $\avg r\approx1$ 的有序區，彼此不相連：
+\begin{itemize}
+\item \textbf{cycling 有序}：小密度、大 $\varepsilon$（左上）。大家同步地脹縮。
+\item \textbf{arrested 有序}：$\rho_0\gtrsim1.8$。大家相位相同，但卡住不轉（第 \ref{sec-p04} 節）。
+\item 中間（大 $\varepsilon$、$\rho_0$ 約 1.3 到 1.8）是波與缺陷，$\avg r<1$；小 $\varepsilon$ 是完全無序。
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+邊界 & 位置 & 隨 $\rho_0$ & 轉變的性質（論文 Fig.~2(b)(c)）\\
+\midrule
+$\varepsilon_{b,1}$ & $\rho_0<\rho_c\approx1.3$ & 下降 & 連續；$P(r)$ 單峰；幾乎沒有遲滯\\
+$\varepsilon_{b,2}$ & $1.3<\rho_0<1.5$ & 上升 & 不連續；$P(r)$ 雙峰；有遲滯\\
+$\varepsilon_{b,3}$ & $\rho_0\approx1.8$ & 幾乎鉛直 & 卡住；幾乎不依賴 $\varepsilon$\\
+\bottomrule
+\end{tabular}
+\caption{論文 Fig.~2(a) 的三條邊界（論文說它們是「引導線」）。}
+\end{table}
+
+$\varepsilon_{b,2}$ 為什麼隨密度上升？密度越大，排斥越強，「錯開相位、少一點重疊」的好處越大（第 \ref{sec-p06} 節），要更強的同步才壓得住。
+$P(r)$ 變成雙峰表示同步態和波態\textbf{同時是局部穩定的}：系統在兩者之間跳，像一階相變；調 $\varepsilon$ 上去和下來走的路不一樣（遲滯）。
+論文 Fig.~3(c) 用 $\mathrm{Var}(\nu)$ 看到同一條邊界：同步態的 $\nu$ 擺很大，越過 $\varepsilon_{b,2}$ 就突然變小。
+
+\begin{PamTrap}
+\begin{itemize}
+\item $\avg r$ 小不代表「什麼都沒有」：波態的 $r$ 也小。要分辨就看局部的相位差、或看 $\mathrm{Var}(\nu)$。
+\item 有限系統的 $r$ 有一個約 $1/\sqrt N$ 的底；比較不同大小的模擬時要記得。
+\item 論文的邊界是畫給眼睛看的引導線；本系列的動畫若自己掃相圖，數字會依我們自訂的參數而不同。
+\end{itemize}
+\end{PamTrap}
+
+\begin{PamEx}
+十二根箭頭均勻分布在圓周上（相鄰差 $30^\circ$），$r$ 是多少？若只用其中相鄰的六根呢？
+\Ans 十二根：$r=0$（正十二邊形的向量和為 0）。六根相鄰（涵蓋 $150^\circ$）：$r=|\sum_{k=0}^{5}e^{\mathrm i k\pi/6}|/6=\big|\sin(\pi/2)/\sin(\pi/12)\big|/6\approx\PNrSixOfTwelve$——局部有序，$r$ 就不小。
+\end{PamEx}
+
+% =====================================================================
+\section{P06　形變波與缺陷}\label{sec-p06}
+\PamAnim{P06 \texttt{P06Waves}}\quad\PamPaper{p.~2--3「Waves and defects」、Fig.~1}
+
+\begin{PamPuzzle}
+沒有化學反應、粒子也幾乎不移動。那些平面波、螺旋波、圓形波是從哪裡來的？
+\end{PamPuzzle}
+
+\subsection{論文看到的（用我們的話描述 Fig.~1）}
+四種形變波：\textbf{平面波}（相位沿一個方向條紋狀遞增）、\textbf{螺旋波}（繞著一個中心轉）、\textbf{圓形波}（從一點一圈圈向外）、
+\textbf{缺陷紊流}（短短的波段不停地生成、移動、消失）。波沿著驅動 $\omega$ 的方向傳：一群剛長到最大的粒子，下一刻換成相位稍微落後的鄰居長到最大。
+密度場在這些圖樣裡大致是均勻的；變化的是\textbf{相位}，所以要用顏色看。
+
+\subsection{最小的例子：七顆一朵的缺陷}
+一顆粒子被六個鄰居圍著，六個鄰居的相位依序是 $0^\circ,60^\circ,\dots,300^\circ$。
+沿著鄰居繞一圈，相位差每一步 $+60^\circ$，加起來剛好 $360^\circ=2\pi$；六個鄰居的序參數是 $r=\PNrFlower$。
+中間那顆粒子「該是什麼相位」沒有答案——它是一個\textbf{缺陷}（相位的奇異點），繞它一圈相位多 $2\pi$，記作拓撲荷 $+1$。
+螺旋波的中心就是這樣一個缺陷；拓撲荷是整數，小擾動改不了它，只有一對 $+1$、$-1$ 相遇才能一起消失。
+
+\begin{figure}[H]
+\centering\PamFigFlower\hfill
+\PamFigYield
+\caption{左（示意）：七顆一朵，六個鄰居的相位繞一圈多 $2\pi$。右：相鄰兩顆相位差 $\delta$ 時，一起脹的峰值只剩 $\cos(\delta/2)$（珊瑚）；同步的代價正比於 $1-\cos\delta$（青綠）。}
+\end{figure}
+
+\subsection{為什麼：波是集體的讓步}
+兩顆相鄰粒子相位差 $\delta$。它們的半徑和 $\propto 2+\lambda[\sin\theta+\sin(\theta+\delta)]$，而 $\sin\theta+\sin(\theta+\delta)$ 的最大值是 $2\cos(\delta/2)$。
+所以「多出來的那一份脹大」只剩 $\cos(\delta/2)$ 倍：$\delta=60^\circ$ 時 $\PNyieldSixty$，$120^\circ$ 時 $\PNyieldOneTwenty$
+（$\lambda=\PNlamPaper$ 時，$60^\circ$ 的相差讓一對粒子的最大半徑和降到同步時的 $\PNpairPeakSixty$）。
+代價是同步：$-\varepsilon\cos\delta$ 這個「同步能量」比完全對齊高了 $\varepsilon(1-\cos\delta)$，$60^\circ$ 時 $\PNcostSixty\,\varepsilon$、$120^\circ$ 時 $\PNcostOneTwenty\,\varepsilon$。
+排斥要相差大，同步要相差小，兩者的拔河選出一個有限的相差——也就是有限的波長。
+論文的說法是：同步在這裡不是破壞圖樣的因素，而是\textbf{穩定圖樣的關鍵}，它讓相同相位的粒子聚成條帶。
+
+\subsection{換個角度：從卡住的背景長出波}
+密度稍低於 arrested 區時（第 \ref{sec-p04} 節），雜訊讓一些粒子翻過位障轉一圈。大 $\varepsilon$ 時，同步把「轉一圈」傳給隔壁，形成在卡住的背景上跑的波段；
+波段的兩端各有一個缺陷，轉向相反。這些缺陷對不停地生成、移動、湮滅：論文把它比作反應–擴散系統的缺陷紊流。
+密度再低，轉動的粒子越來越多，缺陷變少、變得不太動，圖樣整理成平面、螺旋、圓形波；再低就回到 cycling 的同步態。
+
+\begin{PamTrap}
+\begin{itemize}
+\item 顏色不是大小。$\lambda$ 很小（第 \ref{sec-p01} 節），圖上的條紋是相位的條紋；密度幾乎均勻。
+\item 「波往哪裡走」看的是相位落後的方向，不是粒子往哪裡走：粒子幾乎不動，動的是「誰現在最大」。
+\end{itemize}
+\end{PamTrap}
+
+\begin{PamEx}
+沿一個不含缺陷的小圈繞一圈，相位的總變化是多少？
+\Ans 0（相位在圈內處處連續可微，總變化是 $\oint\nabla\theta\cdot d\mathbf l=0$）。總變化不為 0 就表示圈內有缺陷。
+\end{PamEx}
+
+% =====================================================================
+\section{P07　流體力學與規範對稱}\label{sec-p07}
+\PamAnim{P07 \texttt{P07Hydrodynamics}}\quad\PamPaper{p.~4，式 (7)、Fig.~4(a)}
+
+\begin{PamPuzzle}
+上萬顆粒子，能不能只用一個「場」描述？描述出來的方程，還認得出搓衣板嗎？
+\end{PamPuzzle}
+
+\subsection{粗粒化：把箭頭變成場}
+在每個小區域裡把粒子的箭頭加起來：
+\[
+A(\mathbf r,t)=\sum_j e^{\mathrm i\theta_j}\,\delta[\mathbf r-\mathbf r_j(t)] .
+\]
+$|A|$ 是「局部的同步程度 × 密度」，$\arg A$ 是局部的平均相位。論文把位置的漲落關掉（$\mu=0$），把交互作用當成完全局部，對小的 $A$ 展開，得到〔式 (7)〕
+\[
+\partial_tA=\Big(\underbrace{\tfrac{\ebar\rho_0}{2}-D_\theta}_{\text{同步對抗雜訊}}+\underbrace{\mathrm i\omega}_{\text{驅動}}+\underbrace{D\nabla^2}_{\text{擴散}}\Big)A
+-\underbrace{\frac{\ebar^2A|A|^2}{4(2D_\theta-\mathrm i\omega)}}_{\text{飽和}}
+-\underbrace{\mathrm icA\Big[\mathrm{Re}(A)+\frac{\ebar\lambda}{4}\mathrm{Im}\frac{A^2}{2D_\theta-\mathrm i\omega}\Big]}_{\text{\textcolor{pRepelT}{排斥}}}
++\sqrt{\rho_0D_\theta}\,\Lambda ,
+\]
+$\ebar=\pi\sigma_0^2\varepsilon$，$c\propto\mu_\theta\lambda\,\partial_\varphi U$ 是排斥的強度，$\Lambda$ 是白噪音。
+$c=0$ 時這是\textbf{複 Ginzburg--Landau 方程}，描述一大類反應–擴散系統。
+
+\subsection{規範對稱被排斥打破}
+把所有相位一起轉一個角度 $\Phi$：$A\to Ae^{\mathrm i\Phi}$。線性項、擴散、飽和項都不變（同步只在乎相位\textbf{差}，第 \ref{sec-p02} 節）。
+但 $c$ 項裡的 $\mathrm{Re}(A)$ 會變：\textbf{大小在乎絕對相位}。所有人一起轉到「最大」那一格，重疊就變多。
+這一項是唯一知道「現在大家是大還是小」的項，也是整個流體理論裡排斥留下的痕跡。
+
+\subsection{最小的例子：均勻解（本講義的推導）}
+沒有空間變化、沒有雜訊，令 $A=Re^{\mathrm i\psi}$。式 (7) 的右邊是 $A$ 乘上一個複數 $G$，所以 $\dot R/R+\mathrm i\dot\psi=G$：
+實部管大小、虛部管轉動。$c$ 項是 $-\mathrm ic$ 乘一個\textbf{實數}，只進虛部。寫 $g=\ebar^2/[4(2D_\theta-\mathrm i\omega)]=g_r+\mathrm ig_i$，
+\[
+g_r=\frac{2D_\theta\ebar^2}{4(4D_\theta^2+\omega^2)},\qquad \frac{g_i}{g_r}=\frac{\omega}{2D_\theta},
+\]
+\[
+\dot R=R\,(\alpha-g_rR^2),\quad\alpha=\frac{\ebar\rho_0}{2}-D_\theta
+\quad\Longrightarrow\quad R^2=\frac{\alpha}{g_r}\quad(\alpha>0).
+\]
+所以有序的條件是 $\ebar\rho_0>2D_\theta$（論文也寫了），而且 $R$ \textbf{和 $\psi$ 無關}。轉動是
+\[
+\dot\psi=\Omega-cF(\psi),\qquad \Omega=\omega-g_iR^2=\omega\Big(\frac32-\frac{\ebar\rho_0}{4D_\theta}\Big),
+\]
+\[
+F(\psi)=R\cos\psi+\kappa R^2\,(2D_\theta\sin2\psi+\omega\cos2\psi),\qquad \kappa=\frac{\ebar\lambda}{4(4D_\theta^2+\omega^2)} .
+\]
+
+\begin{table}[H]
+\centering\small\PamTabHydro
+\caption{$D_\theta=\PNDth$、$\omega=\PNomegaH$\Self、$c=0$ 的均勻解；每一列都用常微分方程直接積分核對過，也和 SageMath 對照過。}\label{tab-hydro}
+\end{table}
+
+兩個收穫：
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{CW 與 CCW 的分界}：$c=0$ 時 $\Omega$ 在 $\ebar\rho_0=6D_\theta$ 變號。比有序門檻大三倍以後，飽和項帶來的頻率修正蓋過了驅動，整體反著轉。
+論文說 CCW「在深的有序區」出現、而且在粒子模型裡沒有對應（因為式 (7) 只在小 $A$ 時可信）；這條線是本講義算出來的。
+\item \textbf{又是搓衣板}：$\dot\psi=\Omega-cF(\psi)$ 和第 \ref{sec-p04} 節的 $\dot\theta=\omega-K\cos\theta$ 同一個形狀。$\Omega/c$ 落在 $F$ 的值域內就有穩定的停點：
+arrested。微觀的直覺在流體裡又出現了一次。例如 $\ebar=5$、$\rho_0=1$ 時取 $c=\PNcArrest$，$\psi$ 就停住。
+\end{enumerate}
+
+\subsection{換個角度：自己畫流體的相圖}
+論文讓 $c$ 隨密度很快地變大（$c\propto\rho_0^n$）。我們取 $c=\PNcZero\,\rho_0^{\PNnPow}$\Self，用上面的三個條件把每一點分類：
+$\alpha\le0$ 是無序 D；否則 $\Omega/c$ 在 $F$ 的值域內是 A；不然看 $\Omega$ 的正負，是 CW 或 CCW。
+
+\begin{figure}[H]
+\centering\PamFigPhase
+\caption{本講義參數下的流體相圖（$D_\theta=\PNDth$、$\omega=\PNomegaH$、$\lambda=\PNlamH$、$c=\PNcZero\,\rho_0^{\PNnPow}$）。
+藍 D、橙 CW、薄荷 CCW、玫瑰 A。點線 $\ebar\rho_0=2D_\theta$，虛線 $\ebar\rho_0=6D_\theta$。四個字母是 make\_figs.py 用常微分方程逐一驗證過的代表點。}
+\end{figure}
+
+形狀和論文 Fig.~4(a) 定性相同：CW 在左下、CCW 在左上、A 佔右邊，D 在底部。兩個值得注意的細節：
+\begin{itemize}
+\item 小密度時 $c$ 極小（$\rho_0=0.5$ 時 $c=\PNcAtHalf$），A 只在 $\Omega=0$ 那條虛線旁邊佔一條看不見的細縫，所以 CW 和 CCW 好像直接相鄰。
+\item 在有序門檻上 $R\to0$，$F\to0$，不可能卡住：D 和 A 之間一定夾著一條 CW。$\rho_0=\PNslivRho$ 時它從 $\ebar=\PNslivLo$ 到 $\PNslivHi$
+（那裡 $c=\PNcAtSliv$）；密度更大時 $c$ 爆增，這條帶薄到圖上看不見。
+\end{itemize}
+
+\begin{PamTrap}
+\begin{itemize}
+\item 「$R$ 和 $\psi$ 無關」完全靠 $c$ 項是純虛數。若排斥也改變大小（$c$ 有實部），$R$ 和 $\psi$ 就會耦合，搓衣板的圖像要修改。
+\item $\Omega$ 變號的那條線在 $\ebar\rho_0=6D_\theta$，已經是 $|A|$ 不小的區域；展開到 $|A|^3$ 的方程在那裡不一定可信。CCW 很可能是展開的人工產物（論文也這麼說）。
+\item 本節的參數全是自訂的。相圖的定性形狀可信，邊界的數字不能拿去和粒子模擬比。
+\end{itemize}
+\end{PamTrap}
+
+\begin{PamEx}
+證明飽和項 $A|A|^2$ 在 $A\to Ae^{\mathrm i\Phi}$ 下只是多乘 $e^{\mathrm i\Phi}$（所以方程形狀不變），而 $A\,\mathrm{Re}(A)$ 不是。
+\Ans $|Ae^{\mathrm i\Phi}|=|A|$，所以 $Ae^{\mathrm i\Phi}|A|^2=e^{\mathrm i\Phi}(A|A|^2)$。但 $\mathrm{Re}(Ae^{\mathrm i\Phi})=R\cos(\psi+\Phi)\ne R\cos\psi$：
+$c$ 項會多出一個隨 $\Phi$ 改變的係數，方程的形狀變了。物理上：大家一起轉到「最大」，重疊就變了。
+\end{PamEx}
+
+\begin{PamEx}
+驗證 $\ebar=8$、$\rho_0=1$（$D_\theta=\PNDth$、$\omega=\PNomegaH$）時 $R^2=\PNRsqEight$、$\Omega=\PNOmEight$。
+\Ans $\alpha=3$；$g_r=\ebar^2\cdot2/(4\cdot8)=4$，$R^2=3/4$；$\Omega=2(3/2-2)=-1$，反著轉。
+\end{PamEx}
+
+% =====================================================================
+\section{P08　雜訊下的流體；沒有反應的反應--擴散}\label{sec-p08}
+\PamAnim{P08 \texttt{P08NoisyHydro}}\quad\PamPaper{p.~4--5，Fig.~4(b)(c)、Discussion}
+
+\begin{PamPuzzle}
+論文說：沒有雜訊時，流體方程的均勻解\textbf{永遠線性穩定}。那麼 Fig.~4(b)(c) 裡不停生滅的缺陷是怎麼來的？
+\end{PamPuzzle}
+
+\subsection{為什麼均勻解一定線性穩定}
+在任一個均勻解 $A_0(t)$ 旁邊加一個波數 $k$ 的小擾動 $\delta A=a(t)e^{\mathrm i\mathbf k\cdot\mathbf r}$。把 $a$ 寫成實部與虛部的兩維向量，線性化得到
+\[
+\dot a=\big[J(t)-Dk^2\,\mathbb 1\big]\,a ,
+\]
+$J(t)$ 是均勻方程在 $A_0(t)$ 的 Jacobian。關鍵：擴散係數 $D$ 是\textbf{實數}，對實部和虛部一樣，所以 $-Dk^2\mathbb 1$ 和任何矩陣都交換。於是
+\[
+a_k(t)=e^{-Dk^2t}\,a_0(t):
+\]
+每一個空間模態就是均勻擾動再多一個衰減因子。均勻解本身穩定（有序的 $R$ 吸引、卡住的停點吸引、轉動的極限環吸引），空間擾動只會更穩定——\textbf{不管 $c$ 是多少}。
+
+\begin{table}[H]
+\centering\small\PamTabFloquet
+\caption{數值核對（$D=\PNDx$、$L=\PNLbox$，最長波 $k=2\pi/L=\PNkBox$\Self）。轉動態比一圈後的 Floquet 乘數（除了沿軌道的中性方向），其他比時間 1 後的。
+最長波的乘數由直接積分 $J(t)-Dk^2\mathbb 1$ 得到，並驗證等於 $e^{-Dk^2\tau}$ 乘均勻的乘數。全部小於 1。}
+\end{table}
+
+和一般的複 Ginzburg--Landau 方程對照：那裡的擴散係數是複數 $1+\mathrm i\alpha$，均勻振盪會在 $1+\alpha\beta<0$ 時發生 Benjamin--Feir 失穩，自己長出波。
+這裡 $\alpha=0$：\textbf{線性的路被堵死了}。
+
+\subsection{那圖樣從哪裡來：雜訊與拓撲}
+線性穩定只保證「小擾動會消失」。雜訊偶爾把一小塊區域的相位攪成一個完整的旋渦——一對拓撲荷 $\pm1$ 的缺陷（第 \ref{sec-p06} 節）。
+拓撲荷是整數，不能一點一點地消失，只能成對湮滅；在有序的背景裡，缺陷附近 $|A|=0$，周圍拖著螺旋狀的相位結構。
+論文在 CW 和 A 之間加入雜訊，看到的穩態都是\textbf{會動的缺陷}不停地生成、合併：缺陷紊流。
+流體版沒有出現粒子模擬裡那種不動的螺旋與圓形波。論文的推測是：被忽略的密度漲落（$\mu=0$）在穩定那些結構時扮演重要角色。
+
+\subsection{換個角度：把相位當成化學反應}
+為什麼像反應–擴散系統？論文建議把每顆粒子的相位看成一個「反應座標」：$\omega$ 推著每個分子在一圈異構物之間循環。
+這個驅動是\textbf{單分子}反應：單獨一顆粒子的方程是線性的。檢查式 (7)：令 $\ebar=0$、$c=0$，只剩
+\[
+\partial_tA=(-D_\theta+\mathrm i\omega+D\nabla^2)A+\text{雜訊},
+\]
+完全線性。所有非線性都來自粒子之間的交互作用（同步與排斥），就像組織裡的「機械–化學耦合」。
+
+心臟組織裡，螺旋波與紊流是纖維性顫動的徵兆。論文的模型顯示\textbf{密度}就能控制出現哪一種波；
+它可以當作一個簡單的平台，去試「用局部擾動消掉特定的波」的方案。
+
+\begin{PamTrap}
+\begin{itemize}
+\item 「線性穩定」不等於「唯一的穩態」：非線性與雜訊可以把系統帶到完全不同的狀態，而且留在那裡。
+\item 上面的論證只對\textbf{均勻}解成立。圍繞一個已經有缺陷的解做線性化，結果完全不同。
+\item 式 (7) 是對小 $A$ 的展開，又忽略了密度漲落；它和粒子模型的差異（不動的螺旋）正提醒這些近似的代價。
+\end{itemize}
+\end{PamTrap}
+
+\begin{PamEx}
+若把式 (7) 的擴散改成 $D(1+\mathrm i\alpha)\nabla^2$，上面的論證哪一步失效？
+\Ans $-Dk^2(1+\mathrm i\alpha)$ 作用在（實部，虛部）上是一個旋轉加縮放的 $2\times2$ 矩陣，不再和 $J(t)$ 交換；空間模態不再只是「均勻擾動乘一個衰減因子」，可以出現失穩。
+\end{PamEx}
+
+% =====================================================================
+\section{回顧：八句話與一張表}\label{sec-sum}
+
+\begin{enumerate}[label=P0\arabic*]
+\item 每顆粒子是一個時鐘，指針決定大小；密度夠高時，大家同時長到最大就塞不下。
+\item 同步只管相位差；排斥讓相位「脹得慢、縮得快」。兩條規則在拔河。
+\item 擠住的是「正在變大」的時候，所以流 $\nu$ 和堆積分率 $\varphi$ 差四分之一拍。
+\item 擠得更緊，時鐘停在搓衣板的凹槽裡：arrested；均勻態裡同步項是 0，所以卡不卡住幾乎只看密度。
+\item 序參數 $r$ 看整體，看不出局部的有序；兩塊有序區被波隔開，其中一條邊界是一階的。
+\item 相鄰的粒子錯開一點，就不必同時變大：波是集體的讓步；缺陷是繞一圈多 $2\pi$ 的點。
+\item 粗粒化後是帶著一個破壞規範對稱項的複 Ginzburg--Landau 方程；均勻解的相位又是一塊搓衣板。
+\item 實數擴散讓均勻解永遠線性穩定；圖樣來自雜訊與拓撲。沒有化學反應，也有反應–擴散的花樣。
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+節 & 例子 & 數字\\
+\midrule
+P01 & 同時長到最大的堆積分率（$\rho_0=1.4$、$\sigma_0=\PNsigmaZero$） & $\PNphiMax$；六角最密 $\PNhexPack$\\
+P01 & 同步時 $\varphi/\avg\varphi$ 的範圍（$\lambda=\PNlamPaper$） & $\PNphiRelMin$--$\PNphiRelMax$\\
+P02 & 兩顆從 $\PNdeltaZero^\circ$ 同步（$\varepsilon=\PNepsPair$），$t=0.5$、$1$ & $\PNdegHalf^\circ$、$\PNdegOne^\circ$\\
+P02 & 脹得最快時的相位拖曳 $\partial_\theta U/U_0$ & $\PNdthU$\\
+P03 & $\nu$ 最低到 $\varphi$ 最高（$K/\omega=\PNKoverW$） & 一圈的 $\PNquarterFrac$；$\avg\nu=\PNnuMean$\\
+P04 & 週期（$K/\omega=\PNKshow$、$\PNKNine$、$\PNKNineNine$） & $\PNTSix$、$\PNTNine$、$\PNTNineNineShort$\\
+P04 & 卡住點與位障（$K=\PNKstuck\,\omega$） & $\PNthetaStarDeg^\circ$；$\PNbarrier$\\
+P05 & $N=\PNNr$ 顆隨機相位的 $\avg r$ & $\PNrRandom$\\
+P06 & 相差 $60^\circ$、$120^\circ$ 時一起脹的峰值 & $\PNyieldSixty$、$\PNyieldOneTwenty$\\
+P07 & 均勻解 $(R^2,\Omega)$，$\ebar=4,8$（$\rho_0=1$） & $(\PNRsqFour,\PNOmFour)$、$(\PNRsqEight,\PNOmEight)$\\
+P08 & 最長波的 Floquet 乘數（CW 代表點） & 全部 $<1$\\
+\bottomrule
+\end{tabular}
+\caption{全篇的關鍵數字（全部由 make\_figs.py 算出並核對）。}
+\end{table}
+
+% =====================================================================
+\appendix
+\section{本講義補上的東西}\label{app-extra}
+
+論文是一頁半的短文；以下是本講義自己推導、論文沒有寫出的內容，供動畫與後續工作使用。
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{$\lambda$ 的推測}（第 \ref{sec-p01} 節）：若 Fig.~3(a) 的右軸是 $\varphi/\avg\varphi$，振幅約 $2\lambda$，故 $\lambda\approx\PNlamPaper$。論文正文沒有給 $\lambda$。
+\item \textbf{$U$ 在 $a=1$ 不連續}（第 \ref{sec-p02} 節）：跳 $U_0$，但力連續，不影響動力學。
+\item \textbf{四分之一拍的來源}（第 \ref{sec-p03} 節）：拖曳正比於 $\partial_\theta\varphi$，$\nu-1\propto-\partial_\theta\varphi$；導數必然差四分之一週期。
+\item \textbf{arrest 不依賴 $\varepsilon$ 的另一個理由}（第 \ref{sec-p04} 節）：均勻態裡同步項恆為 0。
+\item \textbf{式 (7) 的均勻解}（第 \ref{sec-p07} 節）：$R^2=\alpha/g_r$ 與 $\psi$ 無關；$c=0$ 時 $\Omega=\omega(3/2-\ebar\rho_0/4D_\theta)$，CW 與 CCW 的分界線 $\ebar\rho_0=6D_\theta$；
+$c\ne0$ 時 $\dot\psi=\Omega-cF(\psi)$ 是搓衣板；D 和 A 之間必有一條 CW 帶。
+\item \textbf{線性穩定性的一行證明}（第 \ref{sec-p08} 節）：實數擴散與任何 Jacobian 交換，空間模態的乘數是均勻乘數乘 $e^{-Dk^2\tau}$，對任何 $c$ 都成立。
+\end{enumerate}
+需要粒子模擬的結論（相圖的位置、四種波的參數、$\varphi$ 與 $\nu$ 的實際相差）本講義都沒有自己算，只轉述論文；動畫的「階段 0」跑完模擬後再補。
+
+\section{SageMath 對照}\label{app-sage}
+
+依 \texttt{C:\textbackslash mypython\textbackslash manim\textbackslash CLAUDE.md} 的規則，\texttt{codes\textbackslash sage\_check\textbackslash pam\_guide\_sage.py} 在 WSL 的 SageMath 10.9 裡執行，
+結果存成 \texttt{pam\_guide\_sage.json}；\texttt{make\_figs.py} 讀這個 json 逐項比對（平常不需要 Sage）。
+
+\begin{table}[H]
+\centering\footnotesize\PamTabSage
+\caption{和 SageMath 對照的項目。}
+\end{table}
+
+\textbf{Sage 沒有對應函數、改用第二種算法核對的}：流體相圖的分類（逐點直接積分式 (7) 的均勻方程，看 $\psi$ 停不停、往哪轉）；
+Floquet 乘數（有限差分的 monodromy 矩陣，並直接積分 $J(t)-Dk^2\mathbb 1$ 驗證乘數關係）；帶雜訊 Kuramoto 的增長率（Fokker--Planck 方程的數值解）；
+隨機相位的 $\avg r$（蒙地卡羅）。粒子模擬本講義沒有做。
+
+\section{符號表}\label{app-sym}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+符號 & 意思 & 第一次出現\\
+\midrule
+$\theta_i$ & 第 $i$ 顆粒子的相位（時鐘指針） & 第 \ref{sec-p01} 節\\
+$\sigma(\theta)$、$\sigma_0$、$\lambda$ & 半徑、最大半徑、脈動振幅 & 式 (2)\\
+$\omega$ & 驅動：沒有交互作用時相位轉動的角速度 & 式 (3)\\
+$\varepsilon$、$\ebar=\pi\sigma_0^2\varepsilon$ & 同步強度；流體方程裡的同步強度 & 式 (3)、(7)\\
+$U(a)$、$U_0$ & 排斥位能與它的強度 & 式 (1)\\
+$a_{ij}$ & 中心距離除以兩個半徑的和；$a<1$ 才碰在一起 & 式 (1)\\
+$\mu$、$D$ & 位置的移動率與擴散係數（流體方程裡 $D$ 是 $A$ 的擴散） & 式 (1)、(7)\\
+$\mu_\theta$、$D_\theta$ & 相位的移動率與擴散係數 & 式 (3)\\
+$\rho_0$ & 數密度 $N/L^2$ & 第 \ref{sec-p01} 節\\
+$\varphi$ & 堆積分率（圓盤面積佔的比例） & 式 (4)\\
+$r$ & 同步序參數（箭頭平均的長度） & 式 (5)\\
+$\nu$ & 歸一化的平均相位速度（流） & 式 (6)\\
+$K$ & 本講義把排斥對相位的拖曳收成的一個常數 & 第 \ref{sec-p03} 節\\
+$A$、$R$、$\psi$ & 粗粒化的場 $A=\sum_je^{\mathrm i\theta_j}\delta(\mathbf r-\mathbf r_j)$ 與它的大小、相位 & 式 (7)\\
+$c$ & 流體方程裡排斥的強度（破壞規範對稱） & 式 (7)\\
+$\alpha$、$g_r$、$g_i$、$\Omega$、$F(\psi)$、$\kappa$ & 均勻解推導中的量 & 第 \ref{sec-p07} 節\\
+D、CW、CCW、A & 無序、順時針轉、逆時針轉、卡住（arrested） & 第 \ref{sec-p07} 節\\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}
