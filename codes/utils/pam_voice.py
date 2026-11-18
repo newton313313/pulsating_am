@@ -40,6 +40,7 @@ VOICE = "zh-TW-HsiaoChenNeural"     # 台灣女聲；另有 zh-TW-HsiaoYuNeural�
 SPEED = "-5%"                       # 講解用，稍慢
 PEAK = -3.0                         # 語音峰值 dBFS（音效峰值 −11／−15，所以語音明顯在上面）
 PAD = 0.35                          # 每句念完後的留白（秒）
+LOG = None                          # 設成 list 時，say() 把每句的 (開始秒, 長度, 字幕) 記進去（subtitles.py 做字幕檔用）
 
 # —— 數學的念法（本專案會出現的符號；希臘字母用英文名，台灣上課的習慣）——
 READ = [
@@ -160,6 +161,8 @@ def say(scene, *parts, speak=None, wait=True, run_time=0.6, voice=None, **kw):
     d = duration(wav)
     scene.add_sound(str(wav), time_offset=0.0)
     scene._pv_end = scene.get_time() + d
+    if LOG is not None:
+        LOG.append(dict(t=scene.get_time(), d=d, parts=[str(x) for x in parts], wav=wav.name))
     scene.say(*parts, run_time=run_time, **kw)
     if wait:
         wait_voice(scene)
