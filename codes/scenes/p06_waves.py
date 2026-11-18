@@ -113,6 +113,8 @@ def sync_spread():
 
 
 def check_math():
+    w = PD.why()["T4"]                                                     # 小測試（sims\why_diff.py T4）
+    assert w["Dth"] == [0.1, 0.3] and w["births"] == [0, 0] and w["periods"] == 30
     for name, p0, p1, _, _ in WAVES:
         a, b = PD.clip_info(name)["dense"]
         assert a <= p0 and p1 <= b, (name, a, b)
@@ -295,6 +297,7 @@ def beat_pairs(scene):
     PV.say(scene, f"最初幾圈：{pairs[0]} 對很快成對湮滅，剩下幾對")
     PV.say(scene, f"25 圈以後一直是 {pairs[-1]} 對：缺陷在動，但沒有新的成對出生")
     PV.say(scene, "論文說缺陷不停成對生滅；本系列 60 圈內只看到湮滅")
+    PV.say(scene, "小測試把相位噪音加大三倍，30 圈內也沒有新生的缺陷對；原因還沒找到")
     scene.clear_stage()
 
 

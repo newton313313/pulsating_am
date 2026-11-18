@@ -76,6 +76,13 @@ def _npz(name):
     raise FileNotFoundError(f"找不到 {name}.npz（codes\\data\\prod 或 p05）")
 
 
+def why():
+    """sims\\why_diff.py 小測試的結果（codes\\data\\why\\why.json）：和論文不同的原因。"""
+    import json
+    with open(DATA / "why" / "why.json", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def clip_info(name):
     """dense 段的範圍（圈）、幀數、N、L 等。"""
     d = _npz(name)

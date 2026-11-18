@@ -69,6 +69,9 @@ def check_math():
     assert abs(s["amp_phi"] - 0.0965) < 5e-4 and abs(p["amp_phi"] - 0.0014) < 5e-5, (s["amp_phi"], p["amp_phi"])
     assert abs(s["amp_nu"] - 0.33) < 0.005 and abs(p["amp_nu"] - 0.009) < 5e-4, (s["amp_nu"], p["amp_nu"])
     assert abs(s["r_bar"] - 0.99) < 0.005 and abs(p["r_bar"] - 0.13) < 0.005
+    w = PD.why()["T3"]                                                     # 小測試（sims\why_diff.py T3）
+    assert w["mu_th_weak"] == 0.4 and abs(w["K_weak"] - 0.202) < 1e-9 and abs(w["nu_weak"] - 0.970) < 1e-9
+    assert abs(w["nu_base"] - s["nu_bar"]) < 5e-4                         # 基準和本幕的數據一致
 
 
 # ---------------------------------------------------------------- 小工具
@@ -231,6 +234,11 @@ def treadmill(self, vid, cfg, g, cur):
            f"${n['T0']:.2f}$", " 慢。", wait=False)
     self.play(FadeIn(nb), run_time=0.6)
     PV.wait_voice(self)
+    w = PD.why()["T3"]
+    PV.say(self, "論文的平均轉速接近 1：本系列自訂的排斥回饋 ", "$\\mu_\\theta=0.7$", " 比較強。",
+           speak="論文的平均轉速接近 1：本系列自訂的排斥回饋 mu theta 等於 0.7，比較強。")
+    PV.say(self, "小測試改成 ", "$\\mu_\\theta=0.4$", f"：擺幅 {w['K_weak']:.2f}、平均 {w['nu_weak']:.2f}，就和論文相近。",
+           speak=f"小測試改成 mu theta 等於 0.4：擺幅 {w['K_weak']:.2f}、平均 {w['nu_weak']:.2f}，就和論文相近。")
     self.play(*[FadeOut(m) for m in (grow, grow2, shr, shr2, lg, ls, vp, vn, br, brl, box6, nb)], run_time=0.6)
 
 

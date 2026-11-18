@@ -80,6 +80,9 @@ def walk_hits(rho, cls):
 def check_math():
     S = load_scan()
     assert len(S) == 72
+    w = PD.why()                                                           # 小測試（sims\why_diff.py T1、T2）
+    assert w["T1a"]["rho0"] == 0.8 and w["T1a"]["N"] == 1000 and abs(w["T1a"]["r_quarter"] - 0.92) < 1e-9
+    assert w["T2"]["sigma0"] == 0.5 and w["T2"]["rho0"] == 1.5 and w["T2"]["r"] > 0.99
     walk = [S[(r, 10.0)] for r in WALK]
     assert "".join(w["cls"] for w in walk) == "KKCCCCWWA"
     assert abs(walk[0]["r"] - 0.481) < 1e-9 and abs(walk[6]["r"] - 0.774) < 1e-9 and walk[8]["nu"] == 0.0
@@ -322,9 +325,18 @@ def beat_diagram(scene, S):
     paper.arrange(DOWN, aligned_edge=LEFT, buff=0.14).next_to(leg, DOWN, buff=0.45).align_to(leg, LEFT)
     scene.play(FadeIn(paper), run_time=0.6)
     PV.say(scene, "但位置整體往高密度移了約 0.2")
+    w2 = PD.why()["T2"]
+    PV.say(scene, "位置由本系列自訂的 ", "$\\sigma_0$", "、", "$\\mu_\\theta$", " 決定：小測試把 ", "$\\sigma_0$",
+           " 改成 0.5，", "$\\rho_0=1.5$", " 就卡住了",
+           speak="位置由本系列自訂的 sigma 0、mu theta 決定：小測試把 sigma 0 改成 0.5，rho 0 等於 1.5 就卡住了")
+    assert w2["r"] > 0.99 and abs(w2["nu"]) < 0.01
     PV.say(scene, "低密度要很大的 ", "$\\varepsilon$", " 才對齊，比論文高很多：", wait=True,
            speak="低密度要很大的 epsilon 才對齊，比論文高很多")
-    PV.say(scene, "可能只是 40 圈內還沒粗化完，不一定是真的邊界")
+    w1 = PD.why()["T1a"]
+    PV.say(scene, "小測試：同樣 ", "$\\rho_0=0.8$", "，小盒子一千顆，25 圈內 ", "$\\langle r\\rangle$",
+           f" 就到 {w1['r_quarter']:.2f}",
+           speak=f"小測試：同樣 rho 0 等於 0.8，小盒子一千顆，25 圈內 r 就到 {w1['r_quarter']:.2f}")
+    PV.say(scene, "所以是大盒子 40 圈內還沒粗化完，不是真的邊界")
     box = SurroundingRectangle(VGroup(*[sq[i * 8 + j] for i in (5, 6) for j in (0, 1, 2)]), buff=0.05,
                                stroke_color=WHITE, stroke_width=4)
     PS.cue(scene, "zoom")
@@ -381,8 +393,8 @@ def beat_hyst(scene):
     scene.play(FadeIn(note8), run_time=0.5)
     PV.wait_voice(scene)
     PV.say(scene, "論文說 0.8 是連續、沒有遲滯；這裡和論文不同")
-    PV.say(scene, "多半是低密度粗化太慢：每個 ", "$\\varepsilon$", " 只跑了 15 圈",
-           speak="多半是低密度粗化太慢：每個 epsilon 只跑了 15 圈")
+    PV.say(scene, "同一個原因：低密度粗化太慢，每個 ", "$\\varepsilon$", " 只跑了 15 圈",
+           speak="同一個原因：低密度粗化太慢，每個 epsilon 只跑了 15 圈")
     scene.clear_stage()
     PS.cue(scene, "close")
     PV.say(scene, "兩塊有序區，被波隔開。", color=PD.SYNC)
