@@ -24,6 +24,8 @@
 | 場景程式（使用者 2026-11-18：「Start writing scenes」） | **P01–P08 寫好**，兩個代理人平行；每幕最後一次 render_check 都 STATUS OK、總覽圖我看過；登記在 `scene_list.py`，`import main` 與 8 個 `check_math()` 通過。長度與偏離場景卡的地方見 plan.md §14 |
 | 和論文不同的原因（使用者 2026-11-18：「先做一些小測試看為何和論文不同」） | `codes\sims\why_diff.py`，結果 plan.md §10.4、`codes\data\why\`：粗化太慢、邊界由自訂 $\sigma_0$／$\mu_\theta$ 決定、排斥回饋太強（$\mu_\theta=0.4$ 就和論文相近）三項證實；相位差 82° 不是強弱造成、缺陷不生滅（噪音 ×3 也一樣）未解決。P03、P05、P06 補了字幕（數字讀 `why.json`） |
 | 720p 影片（2026-11-18） | **完成** `codes\renders\`：P01 1:49、P02 2:13、P03 2:12、P04 2:13、P05 3:12、P06 2:10、P07 2:35、P08 1:59、**PamDemo 18:30**（都有聲軌：配音＋音效；峰值 −1.4 dB）。背景音樂還沒混（等使用者的 M0–M4，plan.md §12） |
+| 導讀補模擬圖（使用者 2026-11-18） | `notes\guide\pam_導讀.pdf` **28 頁**（原 19）：7 張自己的模擬圖（`notes\guide\simfigs\`，由 `make_simfigs.py` 從 `codes\data\` 畫，302 項核對、113 個 `\PS` 數字巨集寫進 `simfigs.tex`）放進 P01/P03、P04、P05（相圖＋遲滯、ε=10 路徑）、P06（四種波＋缺陷數）、P08（流體缺陷）；新附錄 D「為什麼和論文不同：小測試」＋參數表。P03 的「一定是四分之一拍」改成量到 0.229 圈（82°）並說明。粒子／流體結果標「Sage 未對照」。`make_figs.py` 仍檢查沒有手打小數。編譯：先 `python make_simfigs.py`、`python make_figs.py`，再 xelatex 兩次 |
+| Gemini 音樂提示詞（使用者 2026-11-18） | `notes\music_prompts_gemini.md`：M0–M4 的完整提示詞（照實際影片長度的時間軸）、短循環版、修正句、挑選檢查表；放好 `codes\data\music\M0–M4.mp3` 後再寫 `codes\music.py` 混音 |
 | 修改版 _v2（使用者 2026-11-18：「Fix both」） | **用 _v2**：`P05PhaseDiagram_v2.mp4` 2:34（合併重複字幕，原 3:12）、`P06Waves_v2.mp4` 2:11（同心圓改成第 31.8–36.0 圈兩次圓環爆發、半速）、`PamDemo_v2.mp4` **17:53**。舊版保留不刪 |
 | combkit（使用者 2026-11-18：「code 收進 combkit，不必打包」） | **1.193.0**：`combkit\pulsating.py`、`pulsating_raster.py`、`pulsating_sound.py`、`pulsating_voice.py`、`draw\pulsating_draw.py`，由 `combkit\tools\sync_from_pulsating_am.py` 同步（數據位置讀環境變數 `PAM_DATA`）；範例 `ex174_pulsating.py`；README §4、§5、§9、API.md。沒打包、combkit 沒 commit（它的工作區還有別的對話未 commit 的改動） |
 

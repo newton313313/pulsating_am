@@ -8,9 +8,10 @@ make_figs.py —— 脈動活性物質（Zhang & Fodor, PRL 131, 238302, 2023）
   1. 算出 pam_導讀.tex 用到的每一個數字，每個都用第二種算法（數值積分、常微分方程、有限差分、蒙地卡羅）核對，
      能和 SageMath 對照的再和 codes\sage_check\pam_guide_sage.json 比（json 由同資料夾的 pam_guide_sage.py 在 Sage 10.9 裡產生）；
   2. 寫出 figs.tex：數字巨集 \PN…、TikZ／pgfplots 圖（座標在這裡算好）、表；
-  3. 掃描 pam_導讀.tex：除了下面 ALLOWED 列出的參數、論文引用值與版面數字，內文不可以有手打的小數。
-數學模組 codes\utils\pam.py 還沒寫（2026-11-17），所以這裡自己用 numpy／scipy 算；所有「本講義自訂」的參數集中在 PARAM。
-粒子模擬還沒跑：本講義不放任何模擬結果的圖。全部約 5 秒。
+  3. 掃描 pam_導讀.tex：除了下面 ALLOWED 列出的參數、論文引用值與版面數字，內文不可以有手打的小數；
+     解析的數字用這裡的 \PN 巨集，模擬的數字用 make_simfigs.py 寫的 simfigs.tex 裡的 \PS 巨集（兩種都檢查是否存在）。
+這支程式寫的時候（2026-11-17）數學模組 codes\utils\pam.py 還沒有，所以自己用 numpy／scipy 算；所有「本講義自訂」的參數集中在 PARAM。
+粒子與流體模擬的圖與數字（2026-11-18 加入）由同資料夾的 make_simfigs.py 負責，要先跑它（產生 simfigs.tex）。全部約 5 秒。
 """
 from __future__ import annotations
 
@@ -635,7 +636,9 @@ ALLOWED = {
     "1.3", "1.5", "1.8", "0.8", "1.4", "1.9", "0.5", "2.0", "0.9", "1.1", "1.2",    # 論文 Fig. 2、3 的密度與座標範圍
     "1.28", "2.2", "0.45", "0.15", "0.3", "1.18",                                   # 版面、pgfplots compat
     "10.9", "10.1103", "0.7", "0.6", "0.8",                                         # Sage 版本、DOI、盒子框線粗細
+    "1.6", "1.7",                                                                   # 本系列模擬的密度（參數）
 }
+SIM = HERE / "simfigs.tex"      # make_simfigs.py 的 \PS 巨集
 
 
 def main():
@@ -661,7 +664,13 @@ def main():
         used = set(re.findall(r"\\PN([A-Za-z]+)", txt))
         miss = sorted(used - set(N))
         assert not miss, f"pam_導讀.tex 用了不存在的巨集：{miss}"
-        msg = f"；pam_導讀.tex 用了 {len(used)} 個數字巨集，沒有手打的小數"
+        assert SIM.exists(), "找不到 simfigs.tex：請先跑 python make_simfigs.py"
+        have = set(re.findall(r"\\newcommand\{\\PS([A-Za-z]+)\}", SIM.read_text(encoding="utf-8")))
+        used_s = set(re.findall(r"\\PS([A-Za-z]+)", txt))
+        miss = sorted(used_s - have)
+        assert not miss, f"pam_導讀.tex 用了 simfigs.tex 沒有的巨集：{miss}"
+        msg = (f"；pam_導讀.tex 用了 {len(used)} 個 \\PN 與 {len(used_s)} 個 \\PS 數字巨集"
+               f"（simfigs.tex 共 {len(have)} 個），沒有手打的小數")
     print(f"數字檢查通過（{NCHK[0]} 項核對，{len(N)} 個巨集）；已寫出 {OUT.name}：{len(figs)} 張圖表{msg}")
 
 
