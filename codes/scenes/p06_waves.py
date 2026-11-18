@@ -28,9 +28,10 @@ PER = 1.4286
 WAVES = [
     ("p06_plane", 48.0, 55.7, "平面波", False),
     ("p06_spiral", 30.0, 37.7, "螺旋", True),
-    ("p06_target", 30.0, 37.7, "同心圓", False),
+    ("p06_target", 31.8, 36.0, "同心圓", False),       # 2026-11-18 改：兩次圓環爆發（32.5、34.8 圈），半速播
     ("p06_turb", 50.0, 57.7, "缺陷紊流", True),
 ]
+SPEED = {"p06_target": 2 * PER}   # 畫面上一圈幾秒（預設 PER）；同心圓每次只亮約半圈，放慢才看得清楚
 SPIRAL_FRAME = 360            # p06_spiral 第 36.0 圈
 SP_C = (30.0, 46.0)           # 那一幀的 +1 缺陷（粗粒化格點的角）
 SP_CROP = (23.0, 39.0, 14.0)
@@ -174,7 +175,7 @@ def beat_waves(scene):
     I = {n: info(n) for n, *_ in WAVES}
     S = PD._npz("rho1.70_eps10")
     nu_hom = float(S["nu"][len(S["nu"]) // 2:].mean())
-    durs = [(p1 - p0) * PER for _, p0, p1, _, _ in WAVES]
+    durs = [(p1 - p0) * SPEED.get(n, PER) for n, p0, p1, _, _ in WAVES]
     PS.bed(scene, "wave_bed", duration=sum(durs) + 4 * 1.2 + 2.0)
     extras = {
         "p06_plane": [mixed("$\\langle\\nu\\rangle=" + f"{I['p06_plane']['nu']:.2f}" + "$", font_size=24, color=PD.GOOD),
@@ -191,13 +192,14 @@ def beat_waves(scene):
                        (["40 圈裡兩個缺陷都停在原處，不停放出螺旋波"], {})],
         "p06_target": [(["同心圓：隨機初值，", "$\\mu_\\theta$", " 改成 1（本系列自訂）"],
                         dict(speak="同心圓：隨機初值，mu theta 改成 1，本系列自訂")),
-                       (["缺陷消失以後，一圈一圈的波一陣一陣地脹縮"], {})],
+                       (["之後每兩圈多冒出一個圓環波，往外擴散（半速）"], {})],
         "p06_turb": [(["缺陷紊流：16000 顆、隨機初值，自己長出來"], {}),
                      (["白圈、黑圈是正負缺陷，它們一直在動"], {})],
     }
     vid = panel = None
     for (name, p0, p1, title, dfl), dur in zip(WAVES, durs):
-        new = PD.video(PD.clip(name, p0, p1, defects=dfl), height=5.6).move_to(LEFT * 2.6 + UP * 0.45)
+        new = PD.video(PD.clip(name, p0, p1, defects=dfl, period_sec=SPEED.get(name, PER)),
+                       height=5.6).move_to(LEFT * 2.6 + UP * 0.45)
         newp = wave_panel(name, title, I[name], extras[name])
         PS.cue(scene, "wave")
         if vid is None:

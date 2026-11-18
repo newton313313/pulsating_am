@@ -147,8 +147,8 @@ def beat_order(scene):
         PS.cue(scene, "merge")
         scene.play(GrowArrow(res) if isinstance(res, Arrow) else FadeIn(res, scale=2), FadeIn(val), run_time=0.8)
         PV.wait_voice(scene)
-    PV.say(scene, "波的 ", "$r=0$", "，看起來和亂相一樣", speak="波的 r 等於 0，看起來和亂相一樣")
-    PV.say(scene, "但相鄰的粒子只差 45 度：局部其實是有序的")
+    PV.say(scene, "波的 ", "$r=0$", "，像亂相；但相鄰只差 45 度，局部是有序的",
+           speak="波的 r 等於 0，像亂相；但相鄰只差 45 度，局部是有序的")
     scene.clear_stage()
 
 
@@ -271,19 +271,15 @@ def beat_diagram(scene, S):
                      zh(f"{CLS_NAME[c]}  {n} 點", font_size=22, color=PD.HYDRO)).arrange(RIGHT, buff=0.18)
         leg.add(row)
     leg.arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(title, DOWN, buff=0.3).align_to(title, LEFT)
-    lines = {"C": ["橙色：同步轉動，在中等密度、夠大的 ", "$\\varepsilon$"],
-             "W": ["淡紫：波與圖樣，在同步和卡住之間"],
-             "A": ["玫瑰色：高密度全部卡住"],
-             "K": ["霧藍：低密度還沒對齊——40 圈內沒有粗化完"]}
+    # 2026-11-18 縮短：四種顏色只念一句，圖例逐一亮起
+    PV.say(scene, "橙色同步轉動、淡紫是波、玫瑰色卡住、霧藍是還沒對齊", wait=False)
     for k, c in enumerate(order):
         idx = [n for n, (i, j) in enumerate((i, j) for i in range(9) for j in range(8))
                if S[(WALK[i], EPS[j])]["cls"] == c]
-        PV.say(scene, *lines[c], wait=False,
-               **(dict(speak="橙色：同步轉動，在中等密度、夠大的 epsilon") if c == "C" else {}))
         PS.cue(scene, "region")
         scene.play(FadeIn(leg[k], shift=0.1 * RIGHT),
-                   *[Indicate(sq[n], scale_factor=1.15, color=WHITE) for n in idx], run_time=1.2)
-        PV.wait_voice(scene)
+                   *[Indicate(sq[n], scale_factor=1.15, color=WHITE) for n in idx], run_time=1.0)
+    PV.wait_voice(scene)
     # 三條邊界
     segs = {1: VGroup(), 2: VGroup(), 3: VGroup()}
 
@@ -324,27 +320,22 @@ def beat_diagram(scene, S):
                    zh("卡住從 1.8–1.9 開始", font_size=20, color=PD.HYDRO))
     paper.arrange(DOWN, aligned_edge=LEFT, buff=0.14).next_to(leg, DOWN, buff=0.45).align_to(leg, LEFT)
     scene.play(FadeIn(paper), run_time=0.6)
-    PV.say(scene, "但位置整體往高密度移了約 0.2")
     w2 = PD.why()["T2"]
-    PV.say(scene, "位置由本系列自訂的 ", "$\\sigma_0$", "、", "$\\mu_\\theta$", " 決定：小測試把 ", "$\\sigma_0$",
-           " 改成 0.5，", "$\\rho_0=1.5$", " 就卡住了",
-           speak="位置由本系列自訂的 sigma 0、mu theta 決定：小測試把 sigma 0 改成 0.5，rho 0 等於 1.5 就卡住了")
+    PV.say(scene, "位置往高密度移約 0.2：由自訂的 ", "$\\sigma_0$", "、", "$\\mu_\\theta$", " 決定（", "$\\sigma_0=0.5$",
+           " 時 1.5 就卡住）",
+           speak="位置往高密度移約 0.2：由自訂的 sigma 0、mu theta 決定，sigma 0 改成 0.5 時，1.5 就卡住")
     assert w2["r"] > 0.99 and abs(w2["nu"]) < 0.01
-    PV.say(scene, "低密度要很大的 ", "$\\varepsilon$", " 才對齊，比論文高很多：", wait=True,
-           speak="低密度要很大的 epsilon 才對齊，比論文高很多")
     w1 = PD.why()["T1a"]
-    PV.say(scene, "小測試：同樣 ", "$\\rho_0=0.8$", "，小盒子一千顆，25 圈內 ", "$\\langle r\\rangle$",
+    PV.say(scene, "低密度沒對齊只是還沒粗化完：小盒子一千顆，25 圈內 ", "$\\langle r\\rangle$",
            f" 就到 {w1['r_quarter']:.2f}",
-           speak=f"小測試：同樣 rho 0 等於 0.8，小盒子一千顆，25 圈內 r 就到 {w1['r_quarter']:.2f}")
-    PV.say(scene, "所以是大盒子 40 圈內還沒粗化完，不是真的邊界")
+           speak=f"低密度沒對齊只是還沒粗化完：小盒子一千顆，25 圈內 r 就到 {w1['r_quarter']:.2f}")
     box = SurroundingRectangle(VGroup(*[sq[i * 8 + j] for i in (5, 6) for j in (0, 1, 2)]), buff=0.05,
                                stroke_color=WHITE, stroke_width=4)
     PS.cue(scene, "zoom")
+    PV.say(scene, "小 ", "$\\varepsilon$", " 也有螺旋與缺陷紊流（1.7、", "$\\varepsilon=1$", " 有 7 對）：論文沒有",
+           wait=False, speak="小 epsilon 也有螺旋與缺陷紊流，1.7、epsilon 等於 1 有 7 對：論文沒有")
     scene.play(ShowCreation(box), run_time=0.6)
-    PV.say(scene, "還有和論文不同的：小 ", "$\\varepsilon$", " 也有螺旋與缺陷紊流",
-           speak="還有和論文不同的：小 epsilon 也有螺旋與缺陷紊流")
-    PV.say(scene, "$\\rho_0=1.7$", "、", "$\\varepsilon=1$", "：最後一幀有 7 對缺陷",
-           speak="rho 0 等於 1.7、epsilon 等於 1：最後一幀有 7 對缺陷")
+    PV.wait_voice(scene)
     scene.clear_stage()
 
 
@@ -382,19 +373,16 @@ def beat_hyst(scene):
     scene.play(ShowCreation(g13[2]), ShowCreation(g08[2]), run_time=1.5)
     note = mixed("$\\varepsilon=1$", f"：{up[1]:.2f} 對 {dn[1]:.2f}", font_size=24, color=PD.HYDRO)
     note.move_to(g13[0][0].c2p(9.5, 0.2))
-    PV.say(scene, "$\\rho_0=1.3$", "：小 ", "$\\varepsilon$", " 時兩條路的 ", "$r$", " 不一樣，有遲滯", wait=False,
-           speak="rho 0 等於 1.3：小 epsilon 時兩條路的 r 不一樣，有遲滯")
+    PV.say(scene, "$\\rho_0=1.3$", "：小 ", "$\\varepsilon$", " 時兩條路不一樣，有遲滯，和論文一樣是不連續相變",
+           wait=False, speak="rho 0 等於 1.3：小 epsilon 時兩條路不一樣，有遲滯，和論文一樣是不連續相變")
     scene.play(FadeIn(note), run_time=0.5)
     PV.wait_voice(scene)
-    PV.say(scene, "論文在 1.3 也看到遲滯：這是不連續的相變")
     note8 = mixed("$\\varepsilon=15$", f"：{up8[-1]:.2f} 對 {dn8[-1]:.2f}", font_size=24, color=PD.HYDRO)
     note8.move_to(g08[0][0].c2p(10, 0.15))
-    PV.say(scene, "$\\rho_0=0.8$", "：我們也看到很大的遲滯", wait=False, speak="rho 0 等於 0.8：我們也看到很大的遲滯")
+    PV.say(scene, "$\\rho_0=0.8$", " 也有大遲滯（論文沒有）：同樣是粗化太慢，每個 ", "$\\varepsilon$", " 只跑 15 圈",
+           wait=False, speak="rho 0 等於 0.8 也有大遲滯，論文沒有：同樣是粗化太慢，每個 epsilon 只跑 15 圈")
     scene.play(FadeIn(note8), run_time=0.5)
     PV.wait_voice(scene)
-    PV.say(scene, "論文說 0.8 是連續、沒有遲滯；這裡和論文不同")
-    PV.say(scene, "同一個原因：低密度粗化太慢，每個 ", "$\\varepsilon$", " 只跑了 15 圈",
-           speak="同一個原因：低密度粗化太慢，每個 epsilon 只跑了 15 圈")
     scene.clear_stage()
     PS.cue(scene, "close")
     PV.say(scene, "兩塊有序區，被波隔開。", color=PD.SYNC)
