@@ -149,7 +149,9 @@ P06 在整片波裡把鏡頭拉近到同一朵花，看它的七個相位怎麼�
 
 - ManimGL 1.7.2，繼承 `combkit.draw.scene_base.ChuScene`；`construct` 只呼叫模組層級函式；開頭 `self.show_header("…")`＋`check_math()`。
 - 不用 `Surface`／`Sphere`／`TrueDot`／`GlowDot`／`DotCloud`／`frame.reorient`；Tex 不用 `\!`、`\;`、`\:`。
-- 粒子畫面一律讀 `codes\data\frames\` 的快取 PNG（`FrameFlip`），場景裡不跑大模擬。
+- 粒子畫面一律用 `PD.clip(...)`／`PD.hydro_clip(...)` 做成的 mp4（快取在 `codes\data\clips\`），場景用 `PD.video(path)`（ManimGL 的 `VideoMobject`）播：`self.play(vid.animate_set_time(vid.get_duration()), run_time=…, rate_func=linear)`；靜止畫面用 `PD.still(...)`。數據來源 `codes\data\prod\`、`codes\data\p05\`（§10.2–10.3 有每組數據的設定與結果）。場景裡不跑大模擬。（2026-11-18 改：原本打算用 FrameFlip 疊幾百張圖，太吃記憶體。）
+- 畫面上的數字取自 `utils.pam`（解析小例子）或 `codes\data\` 的 npz（模擬結果），在 `check_math()` 裡 assert；§7 裡「階段 0 後填」的數字見 §10.1–10.3。`P.screen_numbers()` 沒有寫，不要用。
+- 數據是本系列自訂參數的模擬，和論文的數字不同時字幕要照實說（§10.2–10.3 列了哪些地方不同）。
 - 自查用 combkit 的 `tools/render_check.py`，同一時間只跑一個；不要 commit。
 - **字幕一律用 `PV.say(self, ...)`（配音，§13），不直接呼叫 `self.say`**；要讓動畫配著語音播就 `wait=False`，再 `PV.wait_voice(self)`。
 - **音效照 §11 配**：`from utils import pam_sound as PS`，在對應的 `self.play` 之前 `PS.cue(...)`；音效只用 `PS.SFX` 裡的 key，不自己找檔案。
