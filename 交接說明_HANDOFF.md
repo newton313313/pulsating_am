@@ -17,8 +17,10 @@
 | 背景音樂（使用者 2026-11-17：要背景音樂，給 Suno／Gemini 的提示詞） | `notes\music_prompts.md`：5 首（M0 片頭片尾、M1–M4 每兩幕一首），84 BPM；混音做法在 plan.md §12（render 後用 ffmpeg 混，`codes\music.py` 還沒寫，等使用者把音樂放進 `codes\data\music\`） |
 | 配音（使用者 2026-11-17：每句用 edge-tts 配音） | `codes\utils\pam_voice.py` 完成（conda 環境 `tts`；預設 zh-TW-HsiaoChenNeural；數學自動轉念法；`PV.say` 等上一句念完才換字幕；`--check` 通過、假場景測過時間）；試聽 `codes\data\voice\_demo.wav`；做法在 plan.md §13 |
 | 費曼式導讀（使用者 2026-11-17：同時做講義） | `notes\guide\pam_導讀.pdf` 19 頁（P01–P08 各一節＋回顧＋附錄 A 補充推導、B Sage 對照、C 符號表）；數字全由 `notes\guide\make_figs.py` 算（134 項核對）寫成 `figs.tex`；Sage 對照 `codes\sage_check\pam_guide_sage.py/.json` 通過。需要粒子模擬的部分只轉述論文，階段 0 後可補圖 |
-| 階段 0 可行性試算（使用者 2026-11-17：開始階段 0） | **完成**，結果在 plan.md §10.1、截圖 `notes\stage0\`。`codes\utils\pam.py`：粒子模擬（numba，`check()` 對暴力法）、解析小例子、流體均勻態分類與二維擬譜解；`pam_raster.py` 畫粒子；`codes\sims\stage0_scan.py`／`stage0_waves.py`／`stage0_hydro.py`。參數已定（$\mu_\theta=0.7$、$D=0.05$、$\mu=0.1$…）；未解決：不動的螺旋、流體的缺陷不停生滅、波態 $\langle\nu\rangle$ 偏低。pam.py 還沒和 Sage 對照（解析部分可對照，模擬部分 Sage 沒有對應函數） |
-| 場景、影片 | **還沒開始** |
+| 階段 0 可行性試算（使用者 2026-11-17：開始階段 0） | **完成**，結果在 plan.md §10.1、截圖 `notes\stage0\`。`codes\utils\pam.py`：粒子模擬（numba，`check()` 對暴力法）、解析小例子、流體均勻態分類與二維擬譜解；`pam_raster.py` 畫粒子；`codes\sims\stage0_scan.py`／`stage0_waves.py`／`stage0_hydro.py`。參數已定（$\mu_\theta=0.7$、$D=0.05$、$\mu=0.1$…）；未解決：不動的螺旋（2026-11-18 已在正式數據得到）、流體的缺陷不停生滅、波態 $\langle\nu\rangle$ 偏低。pam.py 還沒和 Sage 對照（解析部分可對照，模擬部分 Sage 沒有對應函數） |
+| P05 相圖掃描（使用者 2026-11-18：「跑 P05 相圖掃描」） | **完成**，結果在 plan.md §10.2。`codes\sims\p05_scan.py`（72 點、可續跑）、`p05_sheet.py`；圖 `notes\stage0\p05_map.png`、`p05_sheet.png`；數據 `codes\data\p05\`。分類 C／A／W／K（K = 低密度粗化中，不是波）；`pam.particle_defects` 數粒子畫面的缺陷（`check()` 有測） |
+| 場景用的正式數據（使用者 2026-11-18：「先等所有必要的結果跑完，以後數據有用」） | **完成**，結果在 plan.md §10.3。`codes\sims\production.py`（11 個工作，輸出已存在就跳過）→ `codes\data\prod\`（443 MB）。**`codes\data\` 不進 git 但不可刪，打包時要帶。** 不動的螺旋已得到；缺陷不停生滅仍未重現 |
+| 場景、影片 | **還沒開始**（使用者要等所有必要結果跑完再做；現在可以開始） |
 
 計畫初稿的新發現（已用常微分方程數值核對，Sage 未對照）：式 (7) 的均勻解 $R^2=\alpha/g_r$，$c=0$ 時 $\dot\psi=\omega(3/2-\bar\varepsilon\rho_0/4D_\theta)$，
 所以 CW↔CCW 的線是 $\bar\varepsilon\rho_0=6D_\theta$；$c\ne0$ 時 $\psi$ 滿足搓衣板型方程，arrest 區由它決定（見 plan.md §3）。
