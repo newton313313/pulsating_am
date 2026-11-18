@@ -471,6 +471,22 @@ def defects(A):
     return np.rint(tot / (2 * np.pi)).astype(int)
 
 
+def particle_field(x, y, theta, L, cell=2.0):
+    """粒子 → 粗粒化相位場 A = 每格 Σ e^{iθ}（格寬約 cell，週期邊界）。空格補 0（defects 會當成相位 0）。"""
+    ng = max(4, int(L / cell))
+    ix = (np.asarray(x) / L * ng).astype(int) % ng
+    iy = (np.asarray(y) / L * ng).astype(int) % ng
+    A = np.zeros((ng, ng), complex)
+    np.add.at(A, (iy, ix), np.exp(1j * np.asarray(theta, float)))
+    return A
+
+
+def particle_defects(x, y, theta, L, cell=2.0):
+    """粒子畫面裡的缺陷：粗粒化後 defects() 的 +1、−1 個數（低密度、無序時雜訊也會算成缺陷，只在有序背景裡可靠）。"""
+    q = defects(particle_field(x, y, theta, L, cell))
+    return int((q > 0).sum()), int((q < 0).sum())
+
+
 # ====================================================================== 自我測試
 
 def check():
@@ -516,7 +532,14 @@ def check():
             assert abs(wn) < 1e-3, (eb, rho, wn)
         else:
             assert abs(wn - w) < 0.02 * abs(w) + 1e-3 and abs(Rn - R) < 0.02, (eb, rho, kind, w, wn, R, Rn)
-    print("pam.check 通過：cell list = 暴力法（相對誤差 < 1e-10）、∂θU 有限差分、Kuramoto、Adler、均勻解")
+    # 粒子缺陷：平面波 0 個；一對 ±1 螺旋各 1 個
+    rng = np.random.default_rng(5)
+    Lb = 40.0
+    xs, ys = rng.uniform(0, Lb, (2, 6000))
+    assert particle_defects(xs, ys, 2 * np.pi * 2 * xs / Lb, Lb) == (0, 0)
+    thp = np.arctan2(ys - Lb / 2, xs - Lb / 4) - np.arctan2(ys - Lb / 2, xs - 3 * Lb / 4)
+    assert particle_defects(xs, ys, thp, Lb) == (1, 1), particle_defects(xs, ys, thp, Lb)
+    print("pam.check 通過：cell list = 暴力法（相對誤差 < 1e-10）、∂θU 有限差分、Kuramoto、Adler、均勻解、粒子缺陷")
 
 
 if __name__ == "__main__":

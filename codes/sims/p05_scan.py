@@ -16,6 +16,9 @@ p05_scan.py —— P05 的相圖掃描（在 codes\\ 執行）
 
 分類（本系列自己的判準，寫進字幕前要再看截圖）：
   C 同步轉動：⟨r⟩>0.9 且 ⟨ν⟩>0.5     A 卡住：⟨r⟩>0.9 且 ⟨ν⟩<0.1
+  K 都在轉、沒對齊（粗化中的同步區塊、渦旋）：其餘且 ⟨ν⟩>0.95
+  W 圖樣／波（轉與卡並存，⟨ν⟩ 明顯小於 1）：其餘
+  （以下是最初的判準，scan.txt 的分類欄仍是它；--plot 會用新判準另寫 scan_cls.txt，含最後一幀的缺陷對數）
   D 無序：⟨r⟩<0.2                      W 圖樣／波：其餘
 """
 import argparse
@@ -42,9 +45,18 @@ HEAD = "# rho0 eps  <r>  sd(r)  <nu>  Var(nu)  phi_mean phi_amp  cls  dt  wall_s
 
 
 def classify(r, nu):
-    if r > 0.9:
-        return "C" if nu > 0.5 else ("A" if nu < 0.1 else "W")
-    return "D" if r < 0.2 else "W"
+    """2026-11-18 看過 72 張截圖後改：低密度的「沒對齊」是粗化中的同步區塊（ν≈1），不是波 → K。"""
+    if r > 0.9 and nu > 0.5:
+        return "C"
+    if r > 0.9 and nu < 0.1:
+        return "A"
+    return "K" if nu > 0.95 else "W"
+
+
+def n_defects(rho, eps):
+    """最後一幀的缺陷對數（粗粒化格寬 2；+1 與 −1 個數相同，回傳 +1 的個數）。"""
+    d = np.load(OUT / f"rho{rho:.2f}_eps{eps:g}.npz")
+    return P.particle_defects(d["x"][-1], d["y"][-1], d["theta"][-1], float(d["L"]))[0]
 
 
 def done_points():
@@ -99,26 +111,40 @@ def plot():
     import matplotlib.pyplot as plt
     rows = [ln.split() for ln in LOG.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")]
     a = np.array([[float(v) for v in x[:8]] for x in rows])
-    cls = [x[8] for x in rows]
+    cls = [classify(r, nu) for r, nu in zip(a[:, 2], a[:, 4])]      # 用目前的判準重新分類
+    ndef = [n_defects(r, e) for r, e in zip(a[:, 0], a[:, 1])]
+    with open(OUT / "scan_cls.txt", "w", encoding="utf-8") as f:
+        f.write("# rho0 eps <r> <nu> cls 缺陷對數（最後一幀）\n")
+        for v, c, n in zip(a, cls, ndef):
+            f.write(f"{v[0]:5.2f} {v[1]:5.1f} {v[2]:.3f} {v[4]:.3f} {c} {n}\n")
     plt.rcParams["font.family"] = "Microsoft YaHei"
-    fig, axs = plt.subplots(1, 3, figsize=(13, 4.3), dpi=110)
-    marks = dict(C="o", A="s", W="D", D="^")
-    for ax, col, name, cmap, vmax in [(axs[0], 2, r"$\langle r\rangle$", "plasma", 1), (axs[1], 4, r"$\langle\nu\rangle$", "viridis", 1),
-                                       (axs[2], 5, r"Var($\nu$)", "magma", None)]:
+    gx = np.array([RHOS.index(round(v, 2)) for v in a[:, 0]])      # 等距格點位置（ρ0、ε 本身不等距）
+    gy = np.array([EPSS.index(int(round(v))) for v in a[:, 1]])
+    fig, axs = plt.subplots(1, 3, figsize=(14, 5), dpi=110)
+    fig.subplots_adjust(left=0.05, right=0.97, bottom=0.2, top=0.92, wspace=0.28)
+    marks = dict(C="o", A="s", W="D", K="^")
+    for ax, col, name, cmap, vmax in [(axs[0], 2, r"$\langle r\rangle$", "plasma", 1),
+                                       (axs[1], 4, r"$\langle\nu\rangle$", "viridis", 1),
+                                       (axs[2], 5, r"Var($\nu$)", "magma", a[:, 5].max())]:
         for m in marks:
             k = np.array([c == m for c in cls])
             if k.any():
-                sc = ax.scatter(a[k, 0], a[k, 1], c=a[k, col], cmap=cmap, vmin=0, vmax=vmax or a[:, col].max(),
-                                marker=marks[m], s=120, edgecolors="k", linewidths=0.4)
+                sc = ax.scatter(gx[k], gy[k], c=a[k, col], cmap=cmap, vmin=0, vmax=vmax,
+                                marker=marks[m], s=150, edgecolors="k", linewidths=0.4)
         fig.colorbar(sc, ax=ax, shrink=0.85)
+        if col == 2:
+            for x, y, n in zip(gx, gy, ndef):
+                if n:
+                    ax.annotate(str(n), (x, y), xytext=(8, 6), textcoords="offset points", fontsize=7)
         ax.set_title(name)
         ax.set_xlabel(r"密度 $\rho_0$")
         ax.set_ylabel(r"同步強度 $\varepsilon$")
-        ax.set_xticks(RHOS)
-        ax.set_yticks(EPSS)
-    axs[0].text(0.01, -0.22, "○ 同步轉動 C   □ 卡住 A   ◇ 圖樣／波 W   △ 無序 D（N=4000，40 圈後半段）",
-                transform=axs[0].transAxes, fontsize=8)
-    fig.tight_layout()
+        ax.set_xticks(range(len(RHOS)), [f"{v:.1f}" for v in RHOS])
+        ax.set_yticks(range(len(EPSS)), [str(v) for v in EPSS])
+        ax.set_xlim(-0.6, len(RHOS) - 0.4)
+        ax.set_ylim(-0.6, len(EPSS) - 0.4)
+    fig.text(0.05, 0.04, "○ 同步轉動 C   □ 卡住 A   ◇ 圖樣／波 W   △ 都在轉、沒對齊 K"
+             "（N = 4000，隨機相位起跑 40 圈，統計後半段；左圖的數字 = 最後一幀的缺陷對數；格點等距排列）", fontsize=9)
     fig.savefig(FIG)
     print(FIG)
 
