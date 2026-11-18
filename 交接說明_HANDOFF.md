@@ -21,7 +21,10 @@
 | P05 相圖掃描（使用者 2026-11-18：「跑 P05 相圖掃描」） | **完成**，結果在 plan.md §10.2。`codes\sims\p05_scan.py`（72 點、可續跑）、`p05_sheet.py`；圖 `notes\stage0\p05_map.png`、`p05_sheet.png`；數據 `codes\data\p05\`。分類 C／A／W／K（K = 低密度粗化中，不是波）；`pam.particle_defects` 數粒子畫面的缺陷（`check()` 有測） |
 | 場景用的正式數據（使用者 2026-11-18：「先等所有必要的結果跑完，以後數據有用」） | **完成**，結果在 plan.md §10.3。`codes\sims\production.py`（11 個工作，輸出已存在就跳過）→ `codes\data\prod\`（443 MB）。**`codes\data\` 不進 git 但不可刪，打包時要帶。** 不動的螺旋已得到；缺陷不停生滅仍未重現 |
 | 畫圖模組（2026-11-18） | `codes\utils\pam_draw.py`：調色盤（同導讀）、`PD.clip`（粒子 mp4，幀間內插、另開行程平行畫、快取 `codes\data\clips\`）、`PD.hydro_clip`、`PD.still`、色輪、會呼吸的粒子；場景用 ManimGL 的 `VideoMobject` 播。試跑場景 `scenes\t00_smoke.py`（不登記）。背景色改 #12151C |
-| 場景程式（使用者 2026-11-18：「Start writing scenes」） | **P01–P08 寫好**，兩個代理人平行；每幕最後一次 render_check 都 STATUS OK、總覽圖我看過；登記在 `scene_list.py`，`import main` 與 8 個 `check_math()` 通過。長度與偏離場景卡的地方見 plan.md §14。**還沒輸出正式影片**（720p 要等使用者說） |
+| 場景程式（使用者 2026-11-18：「Start writing scenes」） | **P01–P08 寫好**，兩個代理人平行；每幕最後一次 render_check 都 STATUS OK、總覽圖我看過；登記在 `scene_list.py`，`import main` 與 8 個 `check_math()` 通過。長度與偏離場景卡的地方見 plan.md §14 |
+| 和論文不同的原因（使用者 2026-11-18：「先做一些小測試看為何和論文不同」） | `codes\sims\why_diff.py`，結果 plan.md §10.4、`codes\data\why\`：粗化太慢、邊界由自訂 $\sigma_0$／$\mu_\theta$ 決定、排斥回饋太強（$\mu_\theta=0.4$ 就和論文相近）三項證實；相位差 82° 不是強弱造成、缺陷不生滅（噪音 ×3 也一樣）未解決。P03、P05、P06 補了字幕（數字讀 `why.json`） |
+| 720p 影片（2026-11-18） | **完成** `codes\renders\`：P01 1:49、P02 2:13、P03 2:12、P04 2:13、P05 3:12、P06 2:10、P07 2:35、P08 1:59、**PamDemo 18:30**（都有聲軌：配音＋音效；峰值 −1.4 dB）。背景音樂還沒混（等使用者的 M0–M4，plan.md §12） |
+| combkit（使用者 2026-11-18：「code 收進 combkit，不必打包」） | **1.193.0**：`combkit\pulsating.py`、`pulsating_raster.py`、`pulsating_sound.py`、`pulsating_voice.py`、`draw\pulsating_draw.py`，由 `combkit\tools\sync_from_pulsating_am.py` 同步（數據位置讀環境變數 `PAM_DATA`）；範例 `ex174_pulsating.py`；README §4、§5、§9、API.md。沒打包、combkit 沒 commit（它的工作區還有別的對話未 commit 的改動） |
 
 計畫初稿的新發現（已用常微分方程數值核對，Sage 未對照）：式 (7) 的均勻解 $R^2=\alpha/g_r$，$c=0$ 時 $\dot\psi=\omega(3/2-\bar\varepsilon\rho_0/4D_\theta)$，
 所以 CW↔CCW 的線是 $\bar\varepsilon\rho_0=6D_\theta$；$c\ne0$ 時 $\psi$ 滿足搓衣板型方程，arrest 區由它決定（見 plan.md §3）。
