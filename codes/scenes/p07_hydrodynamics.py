@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-sys.path.insert(0, r"C:\mypython\manim\projects\combkit")
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "combkit"))   # 和本專案並排的 projects\combkit
 
 import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402

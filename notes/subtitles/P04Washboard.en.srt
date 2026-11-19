@@ -1,0 +1,108 @@
+1
+00:00:01,400 --> 00:00:04,784
+Squeeze a bit more: will the
+particles stop turning altogether?
+
+2
+00:00:05,300 --> 00:00:09,717
+Reduce "being blocked by neighbors"
+to a single term: K cos θ.
+
+3
+00:00:09,767 --> 00:00:15,017
+The larger K, the harder it is blocked
+while swelling. This is the Adler equation.
+
+4
+00:00:15,067 --> 00:00:19,217
+It is like a bead rolling
+down a tilted washboard.
+
+5
+00:00:19,267 --> 00:00:24,683
+The tilt comes from ω, the ripples
+from K. The view follows the bead.
+
+6
+00:00:25,100 --> 00:00:29,528
+K = 0.6: a tick each time
+it rolls over a groove.
+
+7
+00:00:31,633 --> 00:00:35,680
+K = 0.9: the ripples deepen
+and the ticks thin out.
+
+8
+00:00:39,200 --> 00:00:44,236
+K = 0.99: almost flat; it takes a
+long time to roll over one groove.
+
+9
+00:00:49,133 --> 00:00:55,057
+Close to getting stuck it turns slower and
+slower: the period stretches from 7.854 to 44.54.
+
+10
+00:00:55,467 --> 00:00:57,317
+What if K > ω?
+
+11
+00:00:57,367 --> 00:01:02,221
+The washboard gets real dips;
+the bead rolls in and stops.
+
+12
+00:01:04,367 --> 00:01:11,183
+It stops at cos θ* =
+ω/K, here θ* = −33.6°.
+
+13
+00:01:11,233 --> 00:01:16,183
+Smaller than average and still swelling —
+it wants to grow but is squeezed in.
+
+14
+00:01:16,233 --> 00:01:20,517
+This is the arrested state: nobody turns
+any more, and the pulsation stops.
+
+15
+00:01:20,567 --> 00:01:26,807
+The paper draws the same picture for the whole
+system: an effective potential plus a tilt.
+
+16
+00:01:27,333 --> 00:01:31,980
+Add noise: the bead jitters in its dip and
+is now and then kicked over one groove.
+
+17
+00:01:32,400 --> 00:01:37,172
+Each kick gives one brief full
+turn, and then it is stuck again.
+
+18
+00:01:41,600 --> 00:01:46,383
+The whole box does the same: at ρ₀ =
+1.8 most particles are stuck,
+
+19
+00:01:46,433 --> 00:01:51,320
+yet a wave band runs through the stuck
+background, as if kicked along the way.
+
+20
+00:01:54,267 --> 00:01:59,617
+At rest only 10% of the particles
+turn; as the band passes, 28%.
+
+21
+00:01:59,667 --> 00:02:06,583
+In this series ρ₀ = 1.8 is already largely stuck;
+the paper's arrested region also starts around here.
+
+22
+00:02:06,633 --> 00:02:11,564
+The border between stuck and turning depends
+almost only on density, hardly on synchronization.

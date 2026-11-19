@@ -177,15 +177,35 @@ def stamp(t):
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-def srt(lines, pad=PAD, gap=GAP):
-    """PV.LOG 的每句 → SRT 文字。每段從開始念到念完後 pad 秒，不超過下一句開始前 gap 秒。"""
+def wrap(text, width=42):
+    """英文等有空白的字幕：超過 width 個字就在空白處折成兩行，兩行長度盡量平均（字幕最多兩行；很長的句子每行會超過 width）。"""
+    if len(text) <= width:
+        return text
+    n = 2
+    words, rows, cur = text.split(" "), [], ""
+    for w in words:
+        target = (len(text) - sum(len(r) + 1 for r in rows)) / (n - len(rows))
+        if cur and len(rows) < n - 1 and len(cur) + 1 + len(w) / 2 > target and w[0] not in "—–=<>":   # 破折號、等號不放行首
+            rows.append(cur)
+            cur = w
+        else:
+            cur = f"{cur} {w}" if cur else w
+    return "\n".join(rows + [cur])
+
+
+def srt(lines, pad=PAD, gap=GAP, texts=None):
+    """PV.LOG 的每句 → SRT 文字。每段從開始念到念完後 pad 秒，不超過下一句開始前 gap 秒。
+    texts：換成別的語言的字幕（和 lines 一樣長，已折好行）；不給就用畫面上的中文字幕。"""
+    if texts is not None and len(texts) != len(lines):
+        raise ValueError(f"texts 有 {len(texts)} 句，lines 有 {len(lines)} 句")
     rows = []
     for k, ln in enumerate(lines):
         t0 = ln["t"]
         t1 = t0 + ln["d"] + pad
         if k + 1 < len(lines):
             t1 = min(t1, lines[k + 1]["t"] - gap)
-        rows.append(f"{k + 1}\n{stamp(t0)} --> {stamp(t1)}\n{caption_text(ln['parts'])}\n")
+        text = caption_text(ln["parts"]) if texts is None else texts[k]
+        rows.append(f"{k + 1}\n{stamp(t0)} --> {stamp(t1)}\n{text}\n")
     return "\n".join(rows)
 
 
@@ -225,6 +245,11 @@ def check():
     assert stamp(3725.0456) == "01:02:05,046"
     lines = [dict(t=1.0, d=2.0, parts=["甲"]), dict(t=3.1, d=1.0, parts=["乙"])]
     assert "00:00:01,000 --> 00:00:03,050" in srt(lines) and "00:00:03,100 --> 00:00:04,450" in srt(lines)
+    assert "\nA\n" in srt(lines, texts=["A", "B"])
+    s = "Even fully synchronized, φ stays between 0.901 and 1.101 times its mean."
+    w = wrap(s)
+    assert w.replace("\n", " ") == s and len(w.split("\n")) == 2 and max(map(len, w.split("\n"))) <= 42, w
+    assert wrap("What if K > ω?") == "What if K > ω?"
     print("pam_subs.check 通過")
 
 

@@ -1,0 +1,108 @@
+1
+00:00:01,400 --> 00:00:05,850
+If everyone synchronizes, the whole
+box swells and shrinks together.
+
+2
+00:00:05,900 --> 00:00:08,751
+The box is only this
+big — can it hold them?
+
+3
+00:00:09,267 --> 00:00:15,450
+The fully synchronized state: ρ₀ =
+1.4, ε = 10, four thousand particles.
+
+4
+00:00:15,500 --> 00:00:20,083
+Top: the packing fraction φ;
+bottom: the mean phase speed ν.
+
+5
+00:00:20,133 --> 00:00:25,659
+The cursor follows the picture.
+Each peak of φ is one heartbeat.
+
+6
+00:00:31,033 --> 00:00:36,117
+φ rises and falls together, swinging
+by about 9.6%; ν swings strongly too.
+
+7
+00:00:36,167 --> 00:00:40,683
+Think of a treadmill: while φ is
+growing, everyone is squeezed together,
+
+8
+00:00:40,733 --> 00:00:43,250
+the phase is dragged back, ν < 1.
+
+9
+00:00:43,300 --> 00:00:48,283
+While φ is shrinking, the pressure is
+released and it turns fast, ν > 1.
+
+10
+00:00:48,333 --> 00:00:53,183
+In other words, ν − 1 follows the rate
+of change of φ, with the opposite sign.
+
+11
+00:00:53,233 --> 00:00:57,983
+So the minimum of ν comes about a
+quarter cycle before the maximum of φ.
+
+12
+00:00:58,033 --> 00:01:05,183
+The simulation gives 0.229 cycles, about
+82°; the paper says a quarter cycle, π/2.
+
+13
+00:01:05,233 --> 00:01:11,383
+Mean speed 0.919: one cycle takes
+6.84, slower than the free 6.28.
+
+14
+00:01:11,433 --> 00:01:18,683
+The paper's mean speed is close to 1: this
+series' repulsion feedback μ_θ = 0.7 is stronger.
+
+15
+00:01:18,733 --> 00:01:26,634
+A small test with μ_θ = 0.4: swing
+0.20, mean 0.97, close to the paper.
+
+16
+00:01:27,267 --> 00:01:32,217
+Same ρ₀, same ε, but the initial
+state is deliberately a plane wave.
+
+17
+00:01:32,267 --> 00:01:37,577
+The phases are staggered along one direction;
+the colors form stripes that keep moving.
+
+18
+00:01:43,167 --> 00:01:48,450
+The φ of the whole box hardly swings
+any more: from 9.6% down to 0.14%.
+
+19
+00:01:48,500 --> 00:01:54,650
+ν is nearly constant too, and its mean
+is slightly faster: 0.931 vs 0.919.
+
+20
+00:01:54,700 --> 00:01:58,117
+With the phases staggered, nobody
+has to grow at the same time.
+
+21
+00:01:58,167 --> 00:02:05,017
+Here the plane wave was planted on purpose;
+whether it grows by itself is left to P05 and P06.
+
+22
+00:02:05,067 --> 00:02:10,530
+A wave is a collective concession: neighbors
+offset a little, and everyone can keep turning.

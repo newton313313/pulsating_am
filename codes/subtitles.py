@@ -4,6 +4,9 @@ subtitles.py —— 做字幕檔（.srt，UTF-8），給上傳影片用（在 co
     python -X utf8 subtitles.py            八幕＋PamDemo_v2 → renders\\music\\<影片名>.srt（和影片同名，播放器會自動載入）
                                            並複製一份到 ..\\notes\\subtitles\\（進 git）
     python -X utf8 subtitles.py P04        只做一幕
+    （每次同時做英文版 <影片名>.en.srt：英文翻譯在 subs_en.tsv，一句一列，附中文原文；
+      中文字幕改了而翻譯沒跟著改，就報錯，要先改 subs_en.tsv）
+    python -X utf8 subtitles.py --en       只重做英文版（改了 subs_en.tsv 之後；不必重新空跑）
     python -X utf8 subtitles.py --verify   拿每句的配音和成品影片的聲音做互相關，檢查字幕時間（印出最大誤差）
     python -X utf8 subtitles.py --check    數學式轉文字、時間格式的自我測試
 
@@ -42,6 +45,7 @@ VIDEOS = {
     "Demo": ("PamDemo_v2", "PamDemo"),
 }
 SUBS = HERE / "data" / "subs"
+EN = HERE / "subs_en.tsv"          # 英文翻譯：key、第幾句、中文字幕、英文字幕（tab 分隔）；PamDemo 用各幕的翻譯
 OUT = HERE / "renders" / "music"
 NOTES = HERE.parent / "notes" / "subtitles"
 
@@ -70,7 +74,46 @@ def make(key):
     (OUT / f"{video}.srt").write_text(text, encoding="utf-8")
     shutil.copy2(OUT / f"{video}.srt", NOTES / f"{video}.srt")
     print(f"{video:24s} {len(data['lines']):3d} 句  場景長 {data['total']:7.2f} 秒  → renders\\music\\{video}.srt", flush=True)
+    make_en(key, data)
     return data
+
+
+def english():
+    """subs_en.tsv → {(key, 第幾句): (中文, 英文)}，另外 {中文: 英文} 給 PamDemo 用。"""
+    rows = [r.split("\t") for r in EN.read_text(encoding="utf-8").splitlines()[1:] if r.strip()]
+    by_key = {(k, int(i)): (zh, en) for k, i, zh, en in rows}
+    by_zh = {}
+    for zh, en in by_key.values():
+        if by_zh.setdefault(zh, en) != en:
+            raise RuntimeError(f"同一句中文有兩種翻譯：{zh}")
+    return by_key, by_zh
+
+
+def make_en(key, data):
+    """英文版 renders\\music\\<影片名>.en.srt：時間和中文版相同，文字換成 subs_en.tsv 的翻譯（每行 42 字內折行）。"""
+    video, _ = VIDEOS[key]
+    by_key, by_zh = english()
+    texts = []
+    for i, ln in enumerate(data["lines"]):
+        zh = SB.caption_text(ln["parts"])
+        if key == "Demo":
+            if zh not in by_zh:
+                raise RuntimeError(f"{video} 第 {i} 句沒有英文翻譯：{zh}")
+            en = by_zh[zh]
+        else:
+            got = by_key.get((key, i))
+            if got is None or got[0] != zh:
+                raise RuntimeError(f"{video} 第 {i} 句：subs_en.tsv 的中文 {got and got[0]!r} 和現在的字幕 {zh!r} 不同，請更新翻譯")
+            en = got[1]
+        texts.append(SB.wrap(en))
+    if key != "Demo" and sum(1 for k, _ in by_key if k == key) != len(texts):
+        raise RuntimeError(f"{video}：subs_en.tsv 的句數和場景不同")
+    name = f"{video}.en.srt"
+    OUT.mkdir(parents=True, exist_ok=True)
+    NOTES.mkdir(parents=True, exist_ok=True)
+    (OUT / name).write_text(SB.srt(data["lines"], texts=texts), encoding="utf-8")
+    shutil.copy2(OUT / name, NOTES / name)
+    print(f"{'':24s} 英文版 → renders\\music\\{name}", flush=True)
 
 
 # ---------------------------------------------------------------- 檢查：配音在成品影片裡的位置
@@ -94,6 +137,9 @@ if __name__ == "__main__":
         import main
         res = SB.dry_run(getattr(main, cls_name))
         Path(out).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    elif sys.argv[1:2] == ["--en"]:                      # 只重做英文版（用 data\\subs\\ 裡已有的空跑結果）
+        for k in (sys.argv[2:] or list(VIDEOS)):
+            make_en(k, json.loads((SUBS / f"{VIDEOS[k][0]}.json").read_text(encoding="utf-8")))
     elif sys.argv[1:2] == ["--verify"]:
         keys = sys.argv[2:] or list(VIDEOS)
         bad = [k for k in keys if verify(k, step=1 if k != "Demo" else 3) > 0.05]

@@ -1,0 +1,143 @@
+1
+00:00:00,600 --> 00:00:04,484
+Tens of thousands of particles —
+can a single field describe them?
+
+2
+00:00:05,600 --> 00:00:09,017
+Take a small cell: 14 particles inside
+
+3
+00:00:09,067 --> 00:00:12,783
+Add the arrows into one: this
+is the field A of that cell
+
+4
+00:00:12,833 --> 00:00:17,485
+The length of A tells how ordered they
+are; its direction is the local phase
+
+5
+00:00:18,200 --> 00:00:22,650
+Coarse-graining the particle
+equations gives the paper's Eq. (7)
+
+6
+00:00:22,700 --> 00:00:26,583
+Linear growth: A grows only if
+synchronization is strong enough
+
+7
+00:00:26,633 --> 00:00:29,417
+Driving: keeps the phase of A rotating
+
+8
+00:00:29,467 --> 00:00:32,417
+Diffusion: neighboring values
+of A even each other out
+
+9
+00:00:32,467 --> 00:00:35,083
+Saturation: A cannot grow without limit
+
+10
+00:00:35,133 --> 00:00:39,183
+The c term: comes from repulsion
+and depends on the phase itself
+
+11
+00:00:39,233 --> 00:00:40,773
+Finally, noise
+
+12
+00:00:41,500 --> 00:00:46,253
+First assume c = 0: rotate all
+phases by the same angle Φ
+
+13
+00:00:47,767 --> 00:00:51,048
+Phase differences don't change, so the
+synchronization term doesn't either
+
+14
+00:00:55,367 --> 00:01:00,250
+But particle size follows the phase:
+rotate, and the overlaps change
+
+15
+00:01:00,300 --> 00:01:03,937
+The c term comes from repulsion;
+it breaks this symmetry
+
+16
+00:01:04,667 --> 00:01:08,650
+Look only at uniform
+solutions: let A = Re^(iψ)
+
+17
+00:01:09,867 --> 00:01:12,250
+The length R and the phase ψ separate
+
+18
+00:01:12,300 --> 00:01:17,978
+Condition for order: ε̄ρ₀ >
+2D_θ; only then is α positive
+
+19
+00:01:19,200 --> 00:01:25,676
+Tune ε̄ from 3 to 9: at ε̄ρ₀ =
+6D_θ the rotation reverses
+
+20
+00:01:27,800 --> 00:01:32,121
+This line is not written in the
+paper; this series derived it
+
+21
+00:01:32,733 --> 00:01:37,787
+Two check cases agree with
+direct integration of Eq. (7)
+
+22
+00:01:38,500 --> 00:01:43,507
+With c, the equation for ψ
+looks just like P04's bead
+
+23
+00:01:44,133 --> 00:01:46,473
+Another tilted washboard
+
+24
+00:01:52,333 --> 00:01:57,633
+At slightly higher density c is big enough to open
+real dips: the whole system gets stuck together
+
+25
+00:01:59,567 --> 00:02:04,262
+Finally the whole hydrodynamic phase diagram:
+each point classified by its uniform solution
+
+26
+00:02:08,667 --> 00:02:14,048
+Solid lines: boundaries of order; dashed
+line: where the rotation reverses when c = 0
+
+27
+00:02:14,567 --> 00:02:19,350
+c grows quickly with density, so high
+density is a large arrested region
+
+28
+00:02:19,400 --> 00:02:24,650
+The layout of the four regions looks
+much like the paper's Fig. 4(a)
+
+29
+00:02:24,700 --> 00:02:29,640
+But we chose the form of c ourselves, only
+to put the boundaries in similar places
+
+30
+00:02:30,367 --> 00:02:34,055
+The microscopic washboard
+appears once more in the fluid.

@@ -32,7 +32,8 @@ from pathlib import Path
 from pydub import AudioSegment
 from pydub.silence import detect_leading_silence
 
-EDGE_TTS = Path(r"C:\Users\User\anaconda3\envs\tts\Scripts\edge-tts.exe")
+# edge-tts 執行檔：環境變數 EDGE_TTS 優先（換電腦時設成自己的 conda 環境 tts 裡的 edge-tts.exe）
+EDGE_TTS = Path(os.environ.get("EDGE_TTS", r"C:\Users\User\anaconda3\envs\tts\Scripts\edge-tts.exe"))
 CACHE = Path(__file__).resolve().parents[1] / "data" / "voice"
 RATE = 44100
 

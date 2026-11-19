@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, r"C:\mypython\manim\projects\combkit")
+sys.path.insert(0, str(HERE.parents[1] / "combkit"))   # 和本專案並排的 projects\combkit
 
 from manimlib import *  # noqa: E402,F403
 

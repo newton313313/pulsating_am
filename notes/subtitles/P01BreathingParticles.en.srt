@@ -1,0 +1,98 @@
+1
+00:00:01,600 --> 00:00:05,583
+Cells barely move, yet tissue
+can send out contraction waves.
+
+2
+00:00:05,633 --> 00:00:08,749
+Is "growing and shrinking" alone enough?
+
+3
+00:00:10,167 --> 00:00:14,464
+First, one particle: its radius
+swells and shrinks with its phase θ.
+
+4
+00:00:16,500 --> 00:00:21,090
+The phase θ advances at a fixed
+speed ω, like the hand of a clock.
+
+5
+00:00:21,467 --> 00:00:27,511
+It is largest at θ = π/2; each time it
+reaches full size, that is one heartbeat.
+
+6
+00:00:27,800 --> 00:00:33,650
+Magnified with λ = 0.2: the smallest
+radius is 0.667 times the largest,
+
+7
+00:00:33,700 --> 00:00:37,892
+and the area only 0.444 times —
+a very visible pulsation.
+
+8
+00:00:39,400 --> 00:00:44,383
+Put 4000 such particles in
+a box, at density ρ₀ = 1.4.
+
+9
+00:00:44,433 --> 00:00:49,296
+Guess first: if they all reach
+full size at once, do they fit?
+
+10
+00:00:50,500 --> 00:00:54,883
+Packing fraction φ: the total particle
+area as a fraction of the box.
+
+11
+00:00:54,933 --> 00:00:58,683
+With every particle at
+full size, φ = 0.891.
+
+12
+00:00:58,733 --> 00:01:04,183
+The densest hexagonal packing
+is 0.907 — they only just fit.
+
+13
+00:01:04,233 --> 00:01:10,717
+The maximum radius σ₀ = 0.45 is this series'
+own choice, set close to closest packing.
+
+14
+00:01:10,767 --> 00:01:16,758
+Left: the most crowded moment of the
+simulation, φ = 0.890, almost at the limit.
+
+15
+00:01:18,067 --> 00:01:22,287
+But the paper's pulsation
+is much smaller: λ = 0.05.
+
+16
+00:01:23,833 --> 00:01:30,283
+Even fully synchronized, φ stays
+between 0.901 and 1.101 times its mean.
+
+17
+00:01:30,333 --> 00:01:34,883
+The simulation measures
+0.90 to 1.10, as expected.
+
+18
+00:01:34,933 --> 00:01:38,017
+The change in size is almost
+invisible to the eye,
+
+19
+00:01:38,067 --> 00:01:42,436
+so in the full-box pictures from now
+on, watch the color, not the size.
+
+20
+00:01:43,767 --> 00:01:47,853
+Each particle is a little
+clock; its hand sets its size.

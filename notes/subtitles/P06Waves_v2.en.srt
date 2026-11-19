@@ -1,0 +1,114 @@
+1
+00:00:00,600 --> 00:00:03,548
+With no chemical reactions,
+where do the waves come from?
+
+2
+00:00:04,167 --> 00:00:08,417
+Plane wave: the initial phase
+deliberately winds twice along x
+
+3
+00:00:08,467 --> 00:00:15,154
+With waves everyone turns faster: ⟨ν⟩ is
+0.66, versus only 0.31 in the uniform state
+
+4
+00:00:15,800 --> 00:00:19,417
+Spiral: a pair of opposite defects
+deliberately planted in the initial state
+
+5
+00:00:19,467 --> 00:00:24,364
+Over 40 cycles both defects stay
+put, emitting spiral waves nonstop
+
+6
+00:00:27,433 --> 00:00:32,683
+Target pattern: random initial state,
+μ_θ changed to 1 (this series' choice)
+
+7
+00:00:32,733 --> 00:00:37,740
+After that a new ring wave appears every two
+cycles and spreads outward (at half speed)
+
+8
+00:00:40,067 --> 00:00:45,417
+Defect turbulence: 16000 particles from
+a random start, emerging by itself
+
+9
+00:00:45,467 --> 00:00:49,624
+White and black circles are the positive
+and negative defects; they keep moving
+
+10
+00:00:51,600 --> 00:00:55,250
+Zoom into the center of the spiral:
+the white circle is that defect
+
+11
+00:00:55,300 --> 00:01:00,317
+Take 16 positions around a loop;
+each arrow is the local phase there
+
+12
+00:01:00,367 --> 00:01:03,589
+Walk once around the loop and
+watch the hand on the color wheel
+
+13
+00:01:07,467 --> 00:01:12,383
+Back at the start the phase has turned an
+extra 2π: this is topological charge +1
+
+14
+00:01:12,433 --> 00:01:15,784
+The other defect turns the
+opposite way: its charge is −1
+
+15
+00:01:16,500 --> 00:01:20,495
+In defect turbulence, how does the
+number of defect pairs change with time?
+
+16
+00:01:24,100 --> 00:01:29,417
+The first few cycles: 385 pairs
+quickly annihilate, leaving only a few
+
+17
+00:01:29,467 --> 00:01:35,050
+From 25 cycles on it stays at 5 pairs: the
+defects move, but no new pairs are born
+
+18
+00:01:35,100 --> 00:01:40,450
+The paper has defects created and annihilated
+in pairs; in 60 cycles we only see annihilation
+
+19
+00:01:40,500 --> 00:01:47,984
+With 3× the phase noise, still no new defect
+pairs in 30 cycles; the reason is not yet known
+
+20
+00:01:48,700 --> 00:01:53,050
+Zoom further into a "seven-particle
+flower": one particle and its six neighbors
+
+21
+00:01:53,767 --> 00:01:58,045
+The seven phases spread out on the color
+wheel instead of crowding into one hand
+
+22
+00:02:00,100 --> 00:02:06,108
+The picture freezes; the hands show these seven phases
+over the next 4 cycles: the heartbeats spread out too
+
+23
+00:02:06,833 --> 00:02:09,807
+Waves are the draw in the tug of war
+between synchronization and repulsion.

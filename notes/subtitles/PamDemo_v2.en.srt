@@ -1,0 +1,940 @@
+1
+00:00:01,600 --> 00:00:05,583
+Cells barely move, yet tissue
+can send out contraction waves.
+
+2
+00:00:05,633 --> 00:00:08,749
+Is "growing and shrinking" alone enough?
+
+3
+00:00:10,167 --> 00:00:14,464
+First, one particle: its radius
+swells and shrinks with its phase θ.
+
+4
+00:00:16,500 --> 00:00:21,090
+The phase θ advances at a fixed
+speed ω, like the hand of a clock.
+
+5
+00:00:21,467 --> 00:00:27,511
+It is largest at θ = π/2; each time it
+reaches full size, that is one heartbeat.
+
+6
+00:00:27,800 --> 00:00:33,650
+Magnified with λ = 0.2: the smallest
+radius is 0.667 times the largest,
+
+7
+00:00:33,700 --> 00:00:37,892
+and the area only 0.444 times —
+a very visible pulsation.
+
+8
+00:00:39,400 --> 00:00:44,383
+Put 4000 such particles in
+a box, at density ρ₀ = 1.4.
+
+9
+00:00:44,433 --> 00:00:49,296
+Guess first: if they all reach
+full size at once, do they fit?
+
+10
+00:00:50,500 --> 00:00:54,883
+Packing fraction φ: the total particle
+area as a fraction of the box.
+
+11
+00:00:54,933 --> 00:00:58,683
+With every particle at
+full size, φ = 0.891.
+
+12
+00:00:58,733 --> 00:01:04,183
+The densest hexagonal packing
+is 0.907 — they only just fit.
+
+13
+00:01:04,233 --> 00:01:10,717
+The maximum radius σ₀ = 0.45 is this series'
+own choice, set close to closest packing.
+
+14
+00:01:10,767 --> 00:01:16,758
+Left: the most crowded moment of the
+simulation, φ = 0.890, almost at the limit.
+
+15
+00:01:18,067 --> 00:01:22,287
+But the paper's pulsation
+is much smaller: λ = 0.05.
+
+16
+00:01:23,833 --> 00:01:30,283
+Even fully synchronized, φ stays
+between 0.901 and 1.101 times its mean.
+
+17
+00:01:30,333 --> 00:01:34,883
+The simulation measures
+0.90 to 1.10, as expected.
+
+18
+00:01:34,933 --> 00:01:38,017
+The change in size is almost
+invisible to the eye,
+
+19
+00:01:38,067 --> 00:01:42,436
+so in the full-box pictures from now
+on, watch the color, not the size.
+
+20
+00:01:43,767 --> 00:01:47,853
+Each particle is a little
+clock; its hand sets its size.
+
+21
+00:01:51,767 --> 00:01:55,883
+What happens when two
+pulsating neighbors touch?
+
+22
+00:01:55,933 --> 00:01:59,956
+The paper uses just two
+rules: push apart, and align.
+
+23
+00:02:01,267 --> 00:02:05,583
+The phase equation starts from ω:
+each particle turns on its own.
+
+24
+00:02:05,633 --> 00:02:10,102
+Add the synchronization term: the phase
+difference θᵢ − θⱼ is pulled smaller.
+
+25
+00:02:10,933 --> 00:02:17,017
+Synchronization only, first: two particles starting
+120 degrees apart. Listen to the heartbeats —
+
+26
+00:02:17,067 --> 00:02:21,226
+the two beats, one after the other,
+draw closer and finally merge into one.
+
+27
+00:02:21,967 --> 00:02:27,850
+With ε = 1 it is much faster: by
+t = 0.5 only 65.0 degrees remain,
+
+28
+00:02:27,900 --> 00:02:34,583
+and by t = 1, 26.4 degrees. The animation
+is deliberately slowed to ε = 0.08.
+
+29
+00:02:35,200 --> 00:02:40,083
+It only acts on contact. aᵢⱼ measures
+how closely two particles touch:
+
+30
+00:02:40,133 --> 00:02:44,517
+the distance divided by the sum of the
+two radii; a < 1 means they overlap.
+
+31
+00:02:44,567 --> 00:02:48,650
+When they overlap, a repulsive
+potential U(a) pushes them apart.
+
+32
+00:02:48,700 --> 00:02:53,583
+Only the part a < 1 has a force; the
+synchronization term also acts only there.
+
+33
+00:02:53,633 --> 00:02:58,348
+Positions move under this force
+too, plus a little noise: Eq. (1).
+
+34
+00:02:58,967 --> 00:03:02,617
+Now add the repulsion term: it
+also feeds back on the phase.
+
+35
+00:03:02,667 --> 00:03:07,283
+Push the two together: as soon as they
+touch, repulsion pushes them apart.
+
+36
+00:03:07,333 --> 00:03:12,417
+Suppose their surroundings hold them at a fixed
+distance (an illustration made for this series).
+
+37
+00:03:12,467 --> 00:03:16,383
+While swelling they are blocked,
+and the phase turns slower than ω;
+
+38
+00:03:16,433 --> 00:03:20,143
+while shrinking they are released,
+and it turns faster than ω.
+
+39
+00:03:22,800 --> 00:03:25,740
+In the stretch without
+contact, it just turns at ω.
+
+40
+00:03:26,367 --> 00:03:31,717
+Enter the star: a seven-particle flower, one
+in the middle and six neighbors around it.
+
+41
+00:03:31,767 --> 00:03:36,783
+r measures how aligned the phases are: 1
+is fully aligned, 0 is each on its own.
+
+42
+00:03:36,833 --> 00:03:41,379
+Both rules at once: disorder at
+first, then quickly aligned.
+
+43
+00:03:42,833 --> 00:03:46,850
+Finally add noise: the
+phases get random kicks.
+
+44
+00:03:46,900 --> 00:03:51,010
+Noise makes r dip now and then,
+and synchronization pulls it back.
+
+45
+00:03:51,100 --> 00:03:57,083
+And repulsion keeps holding things back: the
+whole flower turns slower than ω, ν = 0.88.
+
+46
+00:03:57,133 --> 00:04:02,443
+Synchronization wants everyone in step; repulsion
+won't let everyone grow at once — a tug of war.
+
+47
+00:04:06,367 --> 00:04:10,817
+If everyone synchronizes, the whole
+box swells and shrinks together.
+
+48
+00:04:10,867 --> 00:04:13,718
+The box is only this
+big — can it hold them?
+
+49
+00:04:14,233 --> 00:04:20,417
+The fully synchronized state: ρ₀ =
+1.4, ε = 10, four thousand particles.
+
+50
+00:04:20,467 --> 00:04:25,050
+Top: the packing fraction φ;
+bottom: the mean phase speed ν.
+
+51
+00:04:25,100 --> 00:04:30,626
+The cursor follows the picture.
+Each peak of φ is one heartbeat.
+
+52
+00:04:36,000 --> 00:04:41,083
+φ rises and falls together, swinging
+by about 9.6%; ν swings strongly too.
+
+53
+00:04:41,133 --> 00:04:45,650
+Think of a treadmill: while φ is
+growing, everyone is squeezed together,
+
+54
+00:04:45,700 --> 00:04:48,217
+the phase is dragged back, ν < 1.
+
+55
+00:04:48,267 --> 00:04:53,250
+While φ is shrinking, the pressure is
+released and it turns fast, ν > 1.
+
+56
+00:04:53,300 --> 00:04:58,150
+In other words, ν − 1 follows the rate
+of change of φ, with the opposite sign.
+
+57
+00:04:58,200 --> 00:05:02,950
+So the minimum of ν comes about a
+quarter cycle before the maximum of φ.
+
+58
+00:05:03,000 --> 00:05:10,150
+The simulation gives 0.229 cycles, about
+82°; the paper says a quarter cycle, π/2.
+
+59
+00:05:10,200 --> 00:05:16,350
+Mean speed 0.919: one cycle takes
+6.84, slower than the free 6.28.
+
+60
+00:05:16,400 --> 00:05:23,650
+The paper's mean speed is close to 1: this
+series' repulsion feedback μ_θ = 0.7 is stronger.
+
+61
+00:05:23,700 --> 00:05:31,601
+A small test with μ_θ = 0.4: swing
+0.20, mean 0.97, close to the paper.
+
+62
+00:05:32,233 --> 00:05:37,183
+Same ρ₀, same ε, but the initial
+state is deliberately a plane wave.
+
+63
+00:05:37,233 --> 00:05:42,543
+The phases are staggered along one direction;
+the colors form stripes that keep moving.
+
+64
+00:05:48,133 --> 00:05:53,417
+The φ of the whole box hardly swings
+any more: from 9.6% down to 0.14%.
+
+65
+00:05:53,467 --> 00:05:59,617
+ν is nearly constant too, and its mean
+is slightly faster: 0.931 vs 0.919.
+
+66
+00:05:59,667 --> 00:06:03,083
+With the phases staggered, nobody
+has to grow at the same time.
+
+67
+00:06:03,133 --> 00:06:09,983
+Here the plane wave was planted on purpose;
+whether it grows by itself is left to P05 and P06.
+
+68
+00:06:10,033 --> 00:06:15,496
+A wave is a collective concession: neighbors
+offset a little, and everyone can keep turning.
+
+69
+00:06:19,400 --> 00:06:22,784
+Squeeze a bit more: will the
+particles stop turning altogether?
+
+70
+00:06:23,300 --> 00:06:27,717
+Reduce "being blocked by neighbors"
+to a single term: K cos θ.
+
+71
+00:06:27,767 --> 00:06:33,017
+The larger K, the harder it is blocked
+while swelling. This is the Adler equation.
+
+72
+00:06:33,067 --> 00:06:37,217
+It is like a bead rolling
+down a tilted washboard.
+
+73
+00:06:37,267 --> 00:06:42,683
+The tilt comes from ω, the ripples
+from K. The view follows the bead.
+
+74
+00:06:43,100 --> 00:06:47,528
+K = 0.6: a tick each time
+it rolls over a groove.
+
+75
+00:06:49,633 --> 00:06:53,680
+K = 0.9: the ripples deepen
+and the ticks thin out.
+
+76
+00:06:57,200 --> 00:07:02,236
+K = 0.99: almost flat; it takes a
+long time to roll over one groove.
+
+77
+00:07:07,133 --> 00:07:13,057
+Close to getting stuck it turns slower and
+slower: the period stretches from 7.854 to 44.54.
+
+78
+00:07:13,467 --> 00:07:15,317
+What if K > ω?
+
+79
+00:07:15,367 --> 00:07:20,221
+The washboard gets real dips;
+the bead rolls in and stops.
+
+80
+00:07:22,367 --> 00:07:29,183
+It stops at cos θ* =
+ω/K, here θ* = −33.6°.
+
+81
+00:07:29,233 --> 00:07:34,183
+Smaller than average and still swelling —
+it wants to grow but is squeezed in.
+
+82
+00:07:34,233 --> 00:07:38,517
+This is the arrested state: nobody turns
+any more, and the pulsation stops.
+
+83
+00:07:38,567 --> 00:07:44,807
+The paper draws the same picture for the whole
+system: an effective potential plus a tilt.
+
+84
+00:07:45,333 --> 00:07:49,980
+Add noise: the bead jitters in its dip and
+is now and then kicked over one groove.
+
+85
+00:07:50,400 --> 00:07:55,172
+Each kick gives one brief full
+turn, and then it is stuck again.
+
+86
+00:07:59,600 --> 00:08:04,383
+The whole box does the same: at ρ₀ =
+1.8 most particles are stuck,
+
+87
+00:08:04,433 --> 00:08:09,320
+yet a wave band runs through the stuck
+background, as if kicked along the way.
+
+88
+00:08:12,267 --> 00:08:17,617
+At rest only 10% of the particles
+turn; as the band passes, 28%.
+
+89
+00:08:17,667 --> 00:08:24,583
+In this series ρ₀ = 1.8 is already largely stuck;
+the paper's arrested region also starts around here.
+
+90
+00:08:24,633 --> 00:08:29,564
+The border between stuck and turning depends
+almost only on density, hardly on synchronization.
+
+91
+00:08:32,667 --> 00:08:37,367
+How can one number tell "all in
+sync" from "waves everywhere"?
+
+92
+00:08:38,600 --> 00:08:44,417
+Each particle's phase is an arrow on the color
+wheel; r is the length of the average arrow
+
+93
+00:08:44,467 --> 00:08:47,461
+Full sync: the arrows line up
+
+94
+00:08:47,867 --> 00:08:50,368
+Disorder: the arrows point every which way
+
+95
+00:08:51,267 --> 00:08:54,614
+A wave: the phase turns
+once, evenly, along the way
+
+96
+00:08:54,667 --> 00:09:00,825
+A wave has r = 0, like disorder; but neighbors
+differ by only 45 degrees, so it is ordered locally
+
+97
+00:09:01,533 --> 00:09:06,569
+Fix ε = 10 and let the
+density ρ₀ go from 0.8 to 1.9
+
+98
+00:09:07,767 --> 00:09:11,440
+Low density: everyone turns,
+but they are not aligned
+
+99
+00:09:13,233 --> 00:09:17,189
+1.2 to 1.6: synchronized
+rotation, r close to 1
+
+100
+00:09:24,167 --> 00:09:28,790
+1.7, 1.8: waves; r drops
+and ν gets smaller
+
+101
+00:09:29,633 --> 00:09:34,317
+1.9: all arrested, ν =
+0, the heartbeat stops
+
+102
+00:09:34,367 --> 00:09:39,835
+In synchronized rotation ν falls from 0.97
+to 0.77: the more crowded, the slower
+
+103
+00:09:40,567 --> 00:09:46,052
+Now the whole diagram: 9 densities times
+8 synchronization strengths, 72 points
+
+104
+00:09:50,967 --> 00:09:56,983
+Orange: synchronized rotation; lavender: waves;
+rose: arrested; misty blue: not yet aligned
+
+105
+00:09:57,033 --> 00:10:02,517
+Draw the three boundaries:
+ε_(b,1), ε_(b,2), ε_(b,3)
+
+106
+00:10:02,567 --> 00:10:11,116
+The trends match the paper's Fig. 2(a): ε_(b,1)
+decreases with density, ε_(b,3) is nearly vertical
+
+107
+00:10:11,733 --> 00:10:20,950
+Shifted about 0.2 toward higher density by our own
+σ₀ and μ_θ (with σ₀ = 0.5, arrested already at 1.5)
+
+108
+00:10:21,000 --> 00:10:28,417
+Low density is unaligned only because coarsening is
+slow: 1000 particles reach ⟨r⟩ = 0.92 in 25 cycles
+
+109
+00:10:28,467 --> 00:10:35,652
+Small ε also shows spirals and defect turbulence
+(7 pairs at 1.7, ε = 1): not in the paper
+
+110
+00:10:36,367 --> 00:10:42,017
+Two paths at the same density: raise ε
+slowly, or lower it slowly from large
+
+111
+00:10:45,733 --> 00:10:53,550
+ρ₀ = 1.3: at small ε the two paths differ —
+hysteresis, a discontinuous transition as in the paper
+
+112
+00:10:53,600 --> 00:11:01,612
+ρ₀ = 0.8 also shows large hysteresis (not in the
+paper): again slow coarsening, only 15 cycles per ε
+
+113
+00:11:02,333 --> 00:11:04,998
+Two ordered regions, separated by waves.
+
+114
+00:11:07,400 --> 00:11:10,348
+With no chemical reactions,
+where do the waves come from?
+
+115
+00:11:10,967 --> 00:11:15,217
+Plane wave: the initial phase
+deliberately winds twice along x
+
+116
+00:11:15,267 --> 00:11:21,954
+With waves everyone turns faster: ⟨ν⟩ is
+0.66, versus only 0.31 in the uniform state
+
+117
+00:11:22,600 --> 00:11:26,217
+Spiral: a pair of opposite defects
+deliberately planted in the initial state
+
+118
+00:11:26,267 --> 00:11:31,164
+Over 40 cycles both defects stay
+put, emitting spiral waves nonstop
+
+119
+00:11:34,233 --> 00:11:39,483
+Target pattern: random initial state,
+μ_θ changed to 1 (this series' choice)
+
+120
+00:11:39,533 --> 00:11:44,540
+After that a new ring wave appears every two
+cycles and spreads outward (at half speed)
+
+121
+00:11:46,867 --> 00:11:52,217
+Defect turbulence: 16000 particles from
+a random start, emerging by itself
+
+122
+00:11:52,267 --> 00:11:56,424
+White and black circles are the positive
+and negative defects; they keep moving
+
+123
+00:11:58,400 --> 00:12:02,050
+Zoom into the center of the spiral:
+the white circle is that defect
+
+124
+00:12:02,100 --> 00:12:07,117
+Take 16 positions around a loop;
+each arrow is the local phase there
+
+125
+00:12:07,167 --> 00:12:10,389
+Walk once around the loop and
+watch the hand on the color wheel
+
+126
+00:12:14,267 --> 00:12:19,183
+Back at the start the phase has turned an
+extra 2π: this is topological charge +1
+
+127
+00:12:19,233 --> 00:12:22,584
+The other defect turns the
+opposite way: its charge is −1
+
+128
+00:12:23,300 --> 00:12:27,295
+In defect turbulence, how does the
+number of defect pairs change with time?
+
+129
+00:12:30,900 --> 00:12:36,217
+The first few cycles: 385 pairs
+quickly annihilate, leaving only a few
+
+130
+00:12:36,267 --> 00:12:41,850
+From 25 cycles on it stays at 5 pairs: the
+defects move, but no new pairs are born
+
+131
+00:12:41,900 --> 00:12:47,250
+The paper has defects created and annihilated
+in pairs; in 60 cycles we only see annihilation
+
+132
+00:12:47,300 --> 00:12:54,784
+With 3× the phase noise, still no new defect
+pairs in 30 cycles; the reason is not yet known
+
+133
+00:12:55,500 --> 00:12:59,850
+Zoom further into a "seven-particle
+flower": one particle and its six neighbors
+
+134
+00:13:00,567 --> 00:13:04,845
+The seven phases spread out on the color
+wheel instead of crowding into one hand
+
+135
+00:13:06,900 --> 00:13:12,908
+The picture freezes; the hands show these seven phases
+over the next 4 cycles: the heartbeats spread out too
+
+136
+00:13:13,633 --> 00:13:16,607
+Waves are the draw in the tug of war
+between synchronization and repulsion.
+
+137
+00:13:19,033 --> 00:13:22,917
+Tens of thousands of particles —
+can a single field describe them?
+
+138
+00:13:24,033 --> 00:13:27,450
+Take a small cell: 14 particles inside
+
+139
+00:13:27,500 --> 00:13:31,217
+Add the arrows into one: this
+is the field A of that cell
+
+140
+00:13:31,267 --> 00:13:35,919
+The length of A tells how ordered they
+are; its direction is the local phase
+
+141
+00:13:36,633 --> 00:13:41,083
+Coarse-graining the particle
+equations gives the paper's Eq. (7)
+
+142
+00:13:41,133 --> 00:13:45,017
+Linear growth: A grows only if
+synchronization is strong enough
+
+143
+00:13:45,067 --> 00:13:47,850
+Driving: keeps the phase of A rotating
+
+144
+00:13:47,900 --> 00:13:50,850
+Diffusion: neighboring values
+of A even each other out
+
+145
+00:13:50,900 --> 00:13:53,517
+Saturation: A cannot grow without limit
+
+146
+00:13:53,567 --> 00:13:57,617
+The c term: comes from repulsion
+and depends on the phase itself
+
+147
+00:13:57,667 --> 00:13:59,207
+Finally, noise
+
+148
+00:13:59,933 --> 00:14:04,686
+First assume c = 0: rotate all
+phases by the same angle Φ
+
+149
+00:14:06,200 --> 00:14:09,481
+Phase differences don't change, so the
+synchronization term doesn't either
+
+150
+00:14:13,800 --> 00:14:18,683
+But particle size follows the phase:
+rotate, and the overlaps change
+
+151
+00:14:18,733 --> 00:14:22,370
+The c term comes from repulsion;
+it breaks this symmetry
+
+152
+00:14:23,100 --> 00:14:27,083
+Look only at uniform
+solutions: let A = Re^(iψ)
+
+153
+00:14:28,300 --> 00:14:30,683
+The length R and the phase ψ separate
+
+154
+00:14:30,733 --> 00:14:36,411
+Condition for order: ε̄ρ₀ >
+2D_θ; only then is α positive
+
+155
+00:14:37,633 --> 00:14:44,109
+Tune ε̄ from 3 to 9: at ε̄ρ₀ =
+6D_θ the rotation reverses
+
+156
+00:14:46,233 --> 00:14:50,554
+This line is not written in the
+paper; this series derived it
+
+157
+00:14:51,167 --> 00:14:56,221
+Two check cases agree with
+direct integration of Eq. (7)
+
+158
+00:14:56,933 --> 00:15:01,940
+With c, the equation for ψ
+looks just like P04's bead
+
+159
+00:15:02,567 --> 00:15:04,907
+Another tilted washboard
+
+160
+00:15:10,767 --> 00:15:16,067
+At slightly higher density c is big enough to open
+real dips: the whole system gets stuck together
+
+161
+00:15:18,000 --> 00:15:22,695
+Finally the whole hydrodynamic phase diagram:
+each point classified by its uniform solution
+
+162
+00:15:27,100 --> 00:15:32,481
+Solid lines: boundaries of order; dashed
+line: where the rotation reverses when c = 0
+
+163
+00:15:33,000 --> 00:15:37,783
+c grows quickly with density, so high
+density is a large arrested region
+
+164
+00:15:37,833 --> 00:15:43,083
+The layout of the four regions looks
+much like the paper's Fig. 4(a)
+
+165
+00:15:43,133 --> 00:15:48,073
+But we chose the form of c ourselves, only
+to put the boundaries in similar places
+
+166
+00:15:48,800 --> 00:15:52,488
+The microscopic washboard
+appears once more in the fluid.
+
+167
+00:15:54,900 --> 00:15:58,983
+The uniform state is linearly stable —
+so how do patterns still appear?
+
+168
+00:15:59,033 --> 00:16:01,617
+Compare with the complex
+Ginzburg–Landau equation
+
+169
+00:16:01,667 --> 00:16:06,183
+There the uniform state can
+become unstable, when 1 + αβ < 0
+
+170
+00:16:06,233 --> 00:16:11,445
+In Eq. (7) the diffusion coefficient is
+real: α = 0, so it can never become unstable
+
+171
+00:16:11,867 --> 00:16:15,117
+So the patterns do not grow
+from a linear instability;
+
+172
+00:16:15,167 --> 00:16:17,697
+they rely on noise plus nonlinearity
+
+173
+00:16:18,400 --> 00:16:23,036
+Solve Eq. (7) directly: 2D,
+periodic boundaries, with noise
+
+174
+00:16:23,667 --> 00:16:27,317
+Small random initial values:
+defects everywhere at first
+
+175
+00:16:27,367 --> 00:16:30,617
+Defects annihilate in pairs
+and become fewer and fewer
+
+176
+00:16:30,667 --> 00:16:33,629
+By t = 18.25 only one pair is left
+
+177
+00:16:35,700 --> 00:16:39,550
+The paper says defects keep being
+born and annihilated in pairs
+
+178
+00:16:39,600 --> 00:16:45,515
+This series' parameters don't reproduce that:
+up to t = 300 there is only this one pair
+
+179
+00:16:46,833 --> 00:16:52,317
+Left: the fluid keeps one pair of spirals,
+rotating, with the defects slowly drifting
+
+180
+00:16:52,367 --> 00:16:55,985
+Right: 5 pairs of defects in the
+particles, moving everywhere
+
+181
+00:16:58,000 --> 00:17:03,083
+The paper says the fluid version has only
+moving defects, no stationary spirals
+
+182
+00:17:03,133 --> 00:17:07,983
+The particles do have stationary spirals
+(P06): density fluctuations may be the key
+
+183
+00:17:08,033 --> 00:17:12,723
+Eq. (7) has only the phase field;
+it leaves out density fluctuations
+
+184
+00:17:13,433 --> 00:17:17,617
+Another angle: treat the phase θ
+as a chemical-reaction coordinate
+
+185
+00:17:17,667 --> 00:17:22,250
+ω is like a unimolecular reaction: each
+particle keeps turning forward by itself
+
+186
+00:17:22,300 --> 00:17:27,050
+Without synchronization and
+repulsion, Eq. (7) is linear
+
+187
+00:17:27,100 --> 00:17:32,217
+Synchronization and repulsion play the role of
+the nonlinear reaction in reaction–diffusion
+
+188
+00:17:32,267 --> 00:17:35,867
+So this is reaction–diffusion
+without chemical reactions
+
+189
+00:17:36,300 --> 00:17:40,658
+Heart cells also pulsate,
+synchronize and push on one another
+
+190
+00:17:41,400 --> 00:17:46,499
+Once spiral waves in the heart break up into
+turbulence, it is linked to fibrillation
+
+191
+00:17:47,700 --> 00:17:52,363
+Anything that pulsates, synchronizes
+and pushes can have waves.

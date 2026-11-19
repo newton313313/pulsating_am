@@ -1,0 +1,129 @@
+1
+00:00:01,400 --> 00:00:05,517
+What happens when two
+pulsating neighbors touch?
+
+2
+00:00:05,567 --> 00:00:09,590
+The paper uses just two
+rules: push apart, and align.
+
+3
+00:00:10,900 --> 00:00:15,217
+The phase equation starts from ω:
+each particle turns on its own.
+
+4
+00:00:15,267 --> 00:00:19,736
+Add the synchronization term: the phase
+difference θᵢ − θⱼ is pulled smaller.
+
+5
+00:00:20,567 --> 00:00:26,617
+Synchronization only, first: two particles starting
+120 degrees apart. Listen to the heartbeats —
+
+6
+00:00:26,667 --> 00:00:30,826
+the two beats, one after the other,
+draw closer and finally merge into one.
+
+7
+00:00:31,567 --> 00:00:37,450
+With ε = 1 it is much faster: by
+t = 0.5 only 65.0 degrees remain,
+
+8
+00:00:37,500 --> 00:00:44,183
+and by t = 1, 26.4 degrees. The animation
+is deliberately slowed to ε = 0.08.
+
+9
+00:00:44,800 --> 00:00:49,683
+It only acts on contact. aᵢⱼ measures
+how closely two particles touch:
+
+10
+00:00:49,733 --> 00:00:54,117
+the distance divided by the sum of the
+two radii; a < 1 means they overlap.
+
+11
+00:00:54,167 --> 00:00:58,250
+When they overlap, a repulsive
+potential U(a) pushes them apart.
+
+12
+00:00:58,300 --> 00:01:03,183
+Only the part a < 1 has a force; the
+synchronization term also acts only there.
+
+13
+00:01:03,233 --> 00:01:07,948
+Positions move under this force
+too, plus a little noise: Eq. (1).
+
+14
+00:01:08,567 --> 00:01:12,217
+Now add the repulsion term: it
+also feeds back on the phase.
+
+15
+00:01:12,267 --> 00:01:16,883
+Push the two together: as soon as they
+touch, repulsion pushes them apart.
+
+16
+00:01:16,933 --> 00:01:22,017
+Suppose their surroundings hold them at a fixed
+distance (an illustration made for this series).
+
+17
+00:01:22,067 --> 00:01:25,983
+While swelling they are blocked,
+and the phase turns slower than ω;
+
+18
+00:01:26,033 --> 00:01:29,743
+while shrinking they are released,
+and it turns faster than ω.
+
+19
+00:01:32,400 --> 00:01:35,340
+In the stretch without
+contact, it just turns at ω.
+
+20
+00:01:35,967 --> 00:01:41,317
+Enter the star: a seven-particle flower, one
+in the middle and six neighbors around it.
+
+21
+00:01:41,367 --> 00:01:46,383
+r measures how aligned the phases are: 1
+is fully aligned, 0 is each on its own.
+
+22
+00:01:46,433 --> 00:01:50,979
+Both rules at once: disorder at
+first, then quickly aligned.
+
+23
+00:01:52,433 --> 00:01:56,450
+Finally add noise: the
+phases get random kicks.
+
+24
+00:01:56,500 --> 00:02:00,610
+Noise makes r dip now and then,
+and synchronization pulls it back.
+
+25
+00:02:00,700 --> 00:02:06,683
+And repulsion keeps holding things back: the
+whole flower turns slower than ω, ν = 0.88.
+
+26
+00:02:06,733 --> 00:02:12,043
+Synchronization wants everyone in step; repulsion
+won't let everyone grow at once — a tug of war.
