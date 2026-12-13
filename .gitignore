@@ -21,3 +21,5 @@ ref/png/
 *.xdv
 # Simulation data, frame caches and processed sound effects (regenerable; SFX are third-party)
 codes/data/
+*.nav
+*.snm
