@@ -400,7 +400,7 @@ def hydro_state(eb, rho0, h, npsi=721):
     if v.min() <= 0 <= v.max():
         return "A", R, 0.0
     # 平均轉速 = 2π / ∫ dψ / ψ'
-    period = np.trapz(1.0 / v, psi)
+    period = getattr(np, "trapezoid", getattr(np, "trapz", None))(1.0 / v, psi)   # numpy 2.x 改名 trapezoid
     w = 2 * np.pi / period
     return ("CW" if w > 0 else "CCW"), R, w
 

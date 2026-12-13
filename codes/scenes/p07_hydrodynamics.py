@@ -77,7 +77,7 @@ def wb_period(eb, rho0, h):
     R2, Om = P.hydro_homog(eb, rho0, h.D_th, h.omega)
     psi = np.linspace(0, TAU, 20001)
     v = Om - h.c(rho0) * P.hydro_F(psi, np.sqrt(R2), eb, h)
-    return float(np.trapz(1 / v, psi))
+    return float(getattr(np, "trapezoid", getattr(np, "trapz", None))(1 / v, psi))   # numpy 2.x 改名 trapezoid
 
 
 def check_math():
