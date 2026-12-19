@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE.parents[1] / "combkit"))   # 和本專案並排的 p
 
 from manimlib import *  # noqa: E402,F403
 
-from scene_list import SCENES  # noqa: E402
+from scene_list import SCENES, DEMO  # noqa: E402
 
 
 def play_sequence(scene, classes):
@@ -32,7 +32,8 @@ for _code, _file, _name in SCENES:
         continue
     _base = getattr(importlib.import_module("scenes." + Path(_file).stem), _name)
     globals()[_name] = type(_name, (_base,), {"__module__": __name__, "__doc__": _base.__doc__})
-    _loaded.append(_base)
+    if _code in DEMO:
+        _loaded.append(_base)
 
 if _loaded:
     PamDemo = type("PamDemo", (_loaded[0],), {

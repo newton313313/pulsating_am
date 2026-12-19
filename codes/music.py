@@ -44,8 +44,9 @@ SCENES = {
     "P06": ("P06Waves_v2", "Geometry_of_Chance", 0.0, "後半慢慢變亮"),
     "P07": ("P07Hydrodynamics", "The_Glass_Lens", 1.5, "粗粒化像換一個鏡頭；跳過開頭 1.5 秒靜音"),
     "P08": ("P08NoisyHydro", "Concrete_Labyrinth", 0.9, "安靜的開頭配問題，之後是紊流的迷宮"),
+    "P09": ("P09SolidOrFluid", "The_Beige_Corridor", 0.0, "2026-12-19 加拍；用還沒用過的那首（待使用者確認）"),
 }
-ORDER = ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08"]
+ORDER = ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08"]   # PamDemo_v2 的八段（P09 不在連續播放版裡）
 DEMO = "PamDemo_v2"
 
 
@@ -199,7 +200,7 @@ def main(argv):
             n, t, o, why = SCENES[c]
             print(f"{c} {n:24s} {t:20s} 從 {o:g} 秒  {why}")
         return
-    keys = [a.upper() for a in argv if not a.startswith("-")] or ORDER + ["DEMO"]
+    keys = [a.upper() for a in argv if not a.startswith("-")] or list(SCENES) + ["DEMO"]
     for k in keys:
         mix_demo() if k == "DEMO" else mix_scene(k)
 

@@ -14,3 +14,5 @@ PDF `PhysRevLett.131.238302.pdf`（2026-11-17 從使用者的 Downloads 複製�
 | `page_png.py` | 截圖：`python page_png.py 2`（整頁）、`python page_png.py 2 0.5 0.75 L`（左欄 50%–75%） |
 
 頁碼 N = 論文頁 238302-N = PDF 第 N 頁。補充材料（Supplemental Material）不在本機。
+
+**相關論文（2026-12-19）**：16 篇 arXiv PDF 在 `related\`（不進 git），清單與「和我們的關係」寫在 `相關論文.md`。主論文的 arXiv 版也在裡面（`related\2208.06831_…pdf`）。

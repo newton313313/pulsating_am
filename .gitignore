@@ -10,6 +10,7 @@ __pycache__/
 ref/*.pdf
 ref/md/
 ref/png/
+ref/related/
 # LaTeX build by-products (the PDFs are kept)
 *.aux
 *.log

@@ -190,3 +190,39 @@ P08	21	所以這是沒有化學反應的反應–擴散	So this is reaction–di
 P08	22	心臟的細胞也會脹縮、同步、互相推擠	Heart cells also pulsate, synchronize and push on one another
 P08	23	心臟裡的螺旋波一旦碎成紊流，就和纖維性顫動有關	Once spiral waves in the heart break up into turbulence, it is linked to fibrillation
 P08	24	只要會脹縮、會同步、會互相推，就能有波。	Anything that pulsates, synchronizes and pushes can have waves.
+P09	0	P06 的螺旋波傳得很遠，但傳的是相位，不是粒子	The spiral wave in P06 travels far, but what travels is the phase, not the particles.
+P09	1	那粒子自己走了多遠？	So how far does each particle itself move?
+P09	2	這片會呼吸的東西，是固體，還是流體？	Is this breathing material a solid, or a fluid?
+P09	3	給幾顆粒子上色，追 20 圈	Color a few particles and follow them for 20 cycles.
+P09	4	左邊：粒子四處遊走	Left: the particles wander all around.
+P09	5	右邊：在原地打轉，像被鄰居關在籠子裡	Right: they jiggle in place, as if caged by their neighbors.
+P09	6	20 圈後：左邊走了 4.0 個半徑，右邊只有 0.6 個	After 20 cycles: 4.0 radii on the left, only 0.6 on the right.
+P09	7	把「走多遠」變成一個數：均方位移 MSD	Turn "how far" into one number: the mean squared displacement, MSD.
+P09	8	畫在對數座標上，看斜率	Plot it on log axes and look at the slope.
+P09	9	斜率 2：一直往同一邊衝	Slope 2: always rushing the same way.
+P09	10	斜率 1：正常擴散（流體）	Slope 1: normal diffusion (fluid).
+P09	11	斜率 0：被關住（固體）	Slope 0: caged (solid).
+P09	12	1.4：斜率 1.0，正常擴散，是流體	1.4: slope 1.0, normal diffusion — a fluid.
+P09	13	1.6：一下子慢了很多	1.6: suddenly much slower.
+P09	14	1.7：一樣很慢；鋸齒跟波有關	1.7: just as slow; the zigzag comes from the waves.
+P09	15	ρ₀ ≥ 1.6：20 圈還走不到一個半徑	ρ₀ ≥ 1.6: not even one radius in 20 cycles.
+P09	16	沒有一條比斜率 1 陡：波不會把粒子帶著走	No curve is steeper than slope 1: the waves do not carry particles along.
+P09	17	走得慢，還不等於固體：有沒有換鄰居？	Moving slowly does not yet make it a solid: do they swap neighbors?
+P09	18	記下每顆粒子最近的 6 個鄰居，20 圈後還剩幾個	Record each particle's 6 nearest neighbors; how many remain after 20 cycles?
+P09	19	1.4：只剩兩成，大家一直在換位子	1.4: only 20% remain — they keep changing places.
+P09	20	1.6 以上：九成以上的鄰居都還在	1.6 and above: over 90% of the neighbors are still there.
+P09	21	液體會換鄰居，固體不會：ρ₀ ≥ 1.6 很像固體	Liquids swap neighbors, solids do not: ρ₀ ≥ 1.6 looks like a solid.
+P09	22	粒子會動，是因為它們在呼吸嗎？	Do the particles move because they breathe?
+P09	23	對照組：相位凍結，不轉也不呼吸（本系列自訂）	Control: phases frozen — no turning, no breathing (this series' own choice).
+P09	24	同樣的初始位置、同樣的亂數，追 16 圈	Same starting positions, same random numbers, followed for 16 cycles.
+P09	25	左邊的軌跡比較長	The trails on the left are longer.
+P09	26	每 10 圈量一次：會呼吸的位移平方，除以不呼吸的	Measured every 10 cycles: squared displacement with breathing, divided by without.
+P09	27	ρ₀ = 1.4，不擠的時候差不多：1.1 倍	ρ₀ = 1.4, not crowded: about the same, 1.1 times.
+P09	28	ρ₀ = 1.6、1.7：平均約 1.7 倍，但各段從 0.8 到 2.8 倍都有	ρ₀ = 1.6, 1.7: about 1.7 times on average, but single stretches range from 0.8 to 2.8.
+P09	29	ρ₀ = 1.8：每一段都是 3.8 到 6.7 倍	ρ₀ = 1.8: every stretch is 3.8 to 6.7 times.
+P09	30	越擠，呼吸的效果越明顯；但每個密度只跑了一次	The more crowded, the clearer the effect of breathing — but each density was run only once.
+P09	31	還沒解決的：ρ₀ ≥ 1.6 的 MSD 還在慢慢往上爬	Still open: for ρ₀ ≥ 1.6 the MSD keeps creeping up.
+P09	32	是整片晶格一起晃，還是少數換了鄰居的粒子在流？	Is the whole lattice swaying together, or are a few neighbor-swapping particles flowing?
+P09	33	而且越擠的系統，到第 50 圈都還在變慢	And the most crowded systems are still slowing down at cycle 50.
+P09	34	要跑更久、多跑幾次才分得出來	Longer and repeated runs are needed to tell.
+P09	35	擠住了像固體；呼吸，讓它鬆動一點。	Crowded, it acts like a solid; breathing loosens it a little.

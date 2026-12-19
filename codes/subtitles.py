@@ -42,6 +42,7 @@ VIDEOS = {
     "P06": ("P06Waves_v2", "P06Waves"),
     "P07": ("P07Hydrodynamics", "P07Hydrodynamics"),
     "P08": ("P08NoisyHydro", "P08NoisyHydro"),
+    "P09": ("P09SolidOrFluid", "P09SolidOrFluid"),
     "Demo": ("PamDemo_v2", "PamDemo"),
 }
 SUBS = HERE / "data" / "subs"

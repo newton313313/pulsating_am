@@ -1,0 +1,171 @@
+1
+00:00:01,200 --> 00:00:06,384
+The spiral wave in P06 travels far, but what
+travels is the phase, not the particles.
+
+2
+00:00:06,900 --> 00:00:09,050
+So how far does each particle itself move?
+
+3
+00:00:09,100 --> 00:00:13,233
+Is this breathing material
+a solid, or a fluid?
+
+4
+00:00:13,933 --> 00:00:17,093
+Color a few particles and
+follow them for 20 cycles.
+
+5
+00:00:17,700 --> 00:00:20,283
+Left: the particles wander all around.
+
+6
+00:00:20,333 --> 00:00:24,744
+Right: they jiggle in place, as
+if caged by their neighbors.
+
+7
+00:00:27,700 --> 00:00:33,220
+After 20 cycles: 4.0 radii on
+the left, only 0.6 on the right.
+
+8
+00:00:33,933 --> 00:00:38,259
+Turn "how far" into one number: the
+mean squared displacement, MSD.
+
+9
+00:00:40,167 --> 00:00:43,050
+Plot it on log axes and look at the slope.
+
+10
+00:00:43,100 --> 00:00:45,917
+Slope 2: always rushing the same way.
+
+11
+00:00:45,967 --> 00:00:49,117
+Slope 1: normal diffusion (fluid).
+
+12
+00:00:49,167 --> 00:00:52,008
+Slope 0: caged (solid).
+
+13
+00:00:53,733 --> 00:00:58,350
+1.4: slope 1.0, normal
+diffusion — a fluid.
+
+14
+00:00:58,400 --> 00:01:01,117
+1.6: suddenly much slower.
+
+15
+00:01:01,167 --> 00:01:04,966
+1.7: just as slow; the
+zigzag comes from the waves.
+
+16
+00:01:06,567 --> 00:01:11,083
+ρ₀ ≥ 1.6: not even one
+radius in 20 cycles.
+
+17
+00:01:11,133 --> 00:01:15,089
+No curve is steeper than slope 1: the
+waves do not carry particles along.
+
+18
+00:01:15,800 --> 00:01:19,717
+Moving slowly does not yet make it
+a solid: do they swap neighbors?
+
+19
+00:01:19,767 --> 00:01:24,917
+Record each particle's 6 nearest neighbors;
+how many remain after 20 cycles?
+
+20
+00:01:25,433 --> 00:01:29,617
+1.4: only 20% remain —
+they keep changing places.
+
+21
+00:01:29,667 --> 00:01:33,350
+1.6 and above: over 90% of the
+neighbors are still there.
+
+22
+00:01:33,400 --> 00:01:39,001
+Liquids swap neighbors, solids do
+not: ρ₀ ≥ 1.6 looks like a solid.
+
+23
+00:01:39,733 --> 00:01:43,050
+Do the particles move
+because they breathe?
+
+24
+00:01:43,100 --> 00:01:48,270
+Control: phases frozen — no turning, no
+breathing (this series' own choice).
+
+25
+00:01:48,900 --> 00:01:53,317
+Same starting positions, same random
+numbers, followed for 16 cycles.
+
+26
+00:01:53,367 --> 00:01:55,503
+The trails on the left are longer.
+
+27
+00:01:57,633 --> 00:02:02,610
+Measured every 10 cycles: squared displacement
+with breathing, divided by without.
+
+28
+00:02:05,533 --> 00:02:10,317
+ρ₀ = 1.4, not crowded:
+about the same, 1.1 times.
+
+29
+00:02:10,367 --> 00:02:17,817
+ρ₀ = 1.6, 1.7: about 1.7 times on average,
+but single stretches range from 0.8 to 2.8.
+
+30
+00:02:17,867 --> 00:02:22,417
+ρ₀ = 1.8: every stretch
+is 3.8 to 6.7 times.
+
+31
+00:02:22,467 --> 00:02:27,474
+The more crowded, the clearer the effect of
+breathing — but each density was run only once.
+
+32
+00:02:28,200 --> 00:02:33,750
+Still open: for ρ₀ ≥ 1.6
+the MSD keeps creeping up.
+
+33
+00:02:33,800 --> 00:02:38,617
+Is the whole lattice swaying together, or are
+a few neighbor-swapping particles flowing?
+
+34
+00:02:38,667 --> 00:02:42,750
+And the most crowded systems are
+still slowing down at cycle 50.
+
+35
+00:02:42,800 --> 00:02:46,285
+Longer and repeated runs
+are needed to tell.
+
+36
+00:02:47,000 --> 00:02:51,052
+Crowded, it acts like a solid;
+breathing loosens it a little.
